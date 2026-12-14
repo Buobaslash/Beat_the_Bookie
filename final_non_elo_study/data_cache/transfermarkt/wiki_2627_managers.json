@@ -1,0 +1,96 @@
+{
+  "source": "wikipedia:2026–27 Premier League",
+  "cutoff_date": "2026-12-21",
+  "personnel_count": 20,
+  "personnel": {
+    "Arsenal": "Mikel Arteta",
+    "Aston Villa": "Unai Emery",
+    "Bournemouth": "Marco Rose",
+    "Brentford": "Keith Andrews",
+    "Brighton": "Fabian Hürzeler",
+    "Chelsea": "Xabi Alonso",
+    "Coventry": "Frank Lampard",
+    "Crystal Palace": "Thomas Frank",
+    "Everton": "David Moyes",
+    "Fulham": "Álvaro Arbeloa",
+    "Hull": "Sergej Jakirović",
+    "Ipswich": "Gary O'Neil",
+    "Leeds": "Daniel Farke",
+    "Liverpool": "Andoni Iraola",
+    "Man City": "Enzo Maresca",
+    "Man United": "Mauricio Pochettino",
+    "Newcastle": "Matthias Jaissle",
+    "Nott'm Forest": "Oliver Glasner",
+    "Sunderland": "Régis Le Bris",
+    "Tottenham": "Roberto De Zerbi"
+  },
+  "changes_before_cutoff": [
+    {
+      "club": "Bournemouth",
+      "outgoing_manager": "Andoni Iraola",
+      "incoming_manager": "Marco Rose",
+      "appointment_date": "2026-06-01"
+    },
+    {
+      "club": "Chelsea",
+      "outgoing_manager": "Calum McFarlane",
+      "incoming_manager": "Xabi Alonso",
+      "appointment_date": "2026-07-01"
+    },
+    {
+      "club": "Crystal Palace",
+      "outgoing_manager": "Oliver Glasner",
+      "incoming_manager": "Pierre Sage",
+      "appointment_date": "2026-06-15"
+    },
+    {
+      "club": "Crystal Palace",
+      "outgoing_manager": "Pierre Sage",
+      "incoming_manager": "Thomas Frank",
+      "appointment_date": "2026-11-16"
+    },
+    {
+      "club": "Fulham",
+      "outgoing_manager": "Marco Silva",
+      "incoming_manager": "Álvaro Arbeloa",
+      "appointment_date": "2026-07-07"
+    },
+    {
+      "club": "Ipswich",
+      "outgoing_manager": "Kieran McKenna",
+      "incoming_manager": "Gary O'Neil",
+      "appointment_date": "2026-06-23"
+    },
+    {
+      "club": "Liverpool",
+      "outgoing_manager": "Arne Slot",
+      "incoming_manager": "Andoni Iraola",
+      "appointment_date": "2026-06-04"
+    },
+    {
+      "club": "Man City",
+      "outgoing_manager": "Pep Guardiola",
+      "incoming_manager": "Enzo Maresca",
+      "appointment_date": "2026-06-29"
+    },
+    {
+      "club": "Man United",
+      "outgoing_manager": "Michael Carrick",
+      "incoming_manager": "Mauricio Pochettino",
+      "appointment_date": "2026-11-18"
+    },
+    {
+      "club": "Newcastle",
+      "outgoing_manager": "Eddie Howe",
+      "incoming_manager": "Matthias Jaissle",
+      "appointment_date": "2026-08-05"
+    },
+    {
+      "club": "Nott'm Forest",
+      "outgoing_manager": "Vítor Pereira",
+      "incoming_manager": "Oliver Glasner",
+      "appointment_date": "2026-07-06"
+    }
+  ],
+  "status": "ok"
+}

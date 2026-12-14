@@ -1,35 +1,69 @@
 # Beat the Bookie: EPL Match Outcome Forecasting Without Betting Odds
 
-**UCL COMP0036: Machine Learning and Neural Computing — Group Coursework (2026/27)**
+**UCL COMP0036: Machine Learning and Neural Computing — Group Coursework (`final_non_elo_study/`)**
 
-An end-to-end, leakage-free machine learning pipeline that predicts English Premier League (EPL) match outcomes (`H`, `D`, `A`) using strictly pre-match domain, squad, and contextual features—**completely excluding bookmaker betting odds**.
-
-The study evaluates whether a rich, domain-engineered **Non-Elo Main Model** (incorporating historical xG, lagged Transfermarkt valuations, manager tenure, time-decayed PageRank crowd-interest metrics, NASA POWER stadium climatology, OSRM travel distances, EPL rest days, and COVID-adjusted attendance) outperforms a standalone **Goal-Based Elo** benchmark under a strict **40-day pre-match forecast horizon** (mirroring the blind spot between the 21 December 2026 submission freeze and the 30 January 2027 test fixtures).
+An end-to-end, leakage-free machine learning pipeline that forecasts English Premier League (EPL) match outcomes (`H`, `D`, `A`) using domain-specific match, squad, and contextual features **strictly excluding both betting odds and Elo ratings**, benchmarked against a standalone **Goal-Based Elo** model under the exact **40-day forecast-freeze horizon** ($c(t) = t - 40\,\text{days}$) between the submission cutoff (`2026-12-21`) and the target fixtures (`2027-01-30`).
 
 ---
 
-## Key Features & Methodology
+## Key Study Design & Leakage Controls
 
-* **Strict Zero-Odds & Non-Elo Isolation:** All bookmaker odds columns are stripped upon ingestion. Feature regimes are isolated into:
-  * `MAIN_NO_ELO`: Domain, squad, xG, PageRank, and contextual features (0 Elo features).
-  * `CLEAN_NO_ELO_NO_PR`: Sensitivity ablation removing both Elo and PageRank.
-  * `BENCH_ELO_ONLY`: Goal-Based Elo baseline ($K = k_0(1 + \vert{}\Delta G\vert{})^\lambda$ with summer-break mean reversion) trained on identical ML architectures.
-* **40-Day Forecast-Horizon Validation:** Walk-forward expanding-window cross-validation enforces a 40-day feature and rating freeze ($c(t) = t - 40\text{d}$) prior to each evaluation block, using proper scoring rules (**Ranked Probability Score [RPS]** as primary metric, Log Loss, Brier Score, and 3-Class Accuracy) alongside HAC Diebold–Mariano significance tests and moving-block bootstrap confidence intervals.
-* **Automated Data Hygiene:** Fixes raw dataset anomalies in `epl-training.csv` (blank row removal, deduplication of repeated 2023/24 fixtures, correction of swapped `HC/AC` $\leftrightarrow$ `HF/AF` columns, pre-2013/14 shots-on-target rescaling, canonical club mapping, and COVID closed-doors decoupling).
-* **Venue-Flip Sensitivity Check:** Generates official predictions for all 10 `epl-test.csv` fixtures on 30 January 2027 plus a home/away stadium-flip diagnostic across key matchups.
+- **Strict Betting-Odds Ban:** Every bookmaker/odds column is stripped on ingestion via an allow-list and verified across all caches and outputs using `assert_no_odds_columns()`.
+- **Three Matched Feature Regimes (Identical ML Architectures & Folds):**
+  - `MAIN_NO_ELO` (54 features): Weather (`P_weather`), COVID-decoupled Fans/Attendance (`P_fans`), OSRM Travel (`P_travel`), EPL-only Rest (`P_rest`), Lagged Transfermarkt Squad Values (`P_tm`), Manager Tenure (`P_mgr`), Time-Decayed Historical xG (`P_xg`), and Time-Decayed Match-Graph PageRank (`P_pagerank`) — **0 Elo features**.
+  - `CLEAN_NO_ELO_NO_PR` (50 features): Identical to `MAIN_NO_ELO` **excluding both Elo and PageRank** (controls for match-results network confounding).
+  - `BENCH_ELO_ONLY` (6 features): Standalone **Goal-Based Elo** benchmark ($K = k_0(1+|GD|)^\lambda$ with summer-break reversion across combined `E0 + E1`, tuned pre-2018 on `2014/15–2017/18`).
+- **Strict 40-Day Forecast Freeze:** All dynamic features and Elo ratings for a match at date $t$ use strictly historical records with `date < t - 40 days`, evaluated across 8 expanding walk-forward seasons (`2018/19–2025/26`, $N = 3,040$, common training start `2012/13`, $N = 5,320$). `Data_Files/epl-test.csv` contains only the 10 unlabelled `30 Jan 27` fixtures (`Date, HomeTeam, AwayTeam`) and is used strictly for final test-set inference.
+
+---
+
+## Headline 40-Day Walk-Forward Results (`2018/19–2025/26`, $N = 3,040$)
+
+| Model | Features | RPS ↓ | RPS (ex-20/21) | LogLoss ↓ | Brier ↓ | Accuracy ↑ | ΔRPS vs. Same-Family Elo | HAC DM $p$-value |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`MAIN_NO_ELO_LR`** | 54 | **0.20079** | **0.19778** | **0.97501** | **0.57790** | **53.75%** | **−0.00313** | **0.0058** |
+| `CLEAN_NO_ELO_NO_PR_LR` | 50 | 0.20117 | 0.19839 | 0.97573 | 0.57837 | 53.45% | **−0.00274** | **0.0159** |
+| `BENCH_ELO_ONLY_LR` | 6 | 0.20392 | 0.20104 | 0.98163 | 0.58332 | 53.03% | 0.00000 | — |
+| `MAIN_NO_ELO_GBDT` | 54 | 0.20199 | 0.19902 | 0.98204 | 0.58102 | 53.42% | **−0.00499** | **6.7e-5** |
+| `CLEAN_NO_ELO_NO_PR_GBDT` | 50 | 0.20196 | 0.19969 | 0.97942 | 0.57988 | 53.59% | **−0.00501** | **1.2e-4** |
+| `BENCH_ELO_ONLY_GBDT` | 6 | 0.20697 | 0.20339 | 0.99462 | 0.59112 | 52.60% | 0.00000 | — |
+| `FRQ` (Expanding Freq.) | 0 | 0.23421 | 0.23254 | 1.06722 | 0.64592 | 43.95% | — | < 1e-26 (vs ML) |
+| `UNI` (Uniform 1/3) | 0 | 0.23940 | 0.23912 | 1.09861 | 0.66667 | 43.95% | — | — |
+
+---
+
+## Quick Reproduction Guide
+
+1. **Clone & install dependencies:**
+   ```bash
+   git clone https://github.com/Buobaslash/Beat_the_Bookie.git
+   cd Beat_the_Bookie
+   pip install -r requirements.txt
+   ```
+2. **Run the 8-suite verification & 40-day temporal-leakage test suite:**
+   ```bash
+   pytest -v final_non_elo_study/tests/test_pipeline.py
+   ```
+3. **Execute the master notebook end-to-end** (or re-run the full modeling & prediction pipeline via `python -m src.models`, `python -m src.ablation_shap`, `python -m src.predict`, `python -m src.plots` from `final_non_elo_study/`):
+   ```bash
+   jupyter nbconvert --to notebook --execute --inplace final_non_elo_study/notebooks/COMP0036_NonElo_vs_Elo_Final.ipynb
+   ```
 
 ---
 
 ## Repository Structure
 
 ```text
-├── Data_Files/                  # Original read-only coursework datasets (epl-training.csv, epl-test.csv, sample-submission.csv)
+├── Data_Files/                          # Original read-only COMP0036 CSVs (epl-training.csv, epl-test.csv, sample-submission.csv)
 ├── final_non_elo_study/
-│   ├── src/                     # Modular Python pipeline (data hygiene, external loaders, Elo, feature engineering, evaluation)
-│   ├── tests/
-│   │   └── test_pipeline.py     # Pytest suite verifying zero odds, data hygiene, and bit-for-bit 40-day leakage invariance
-│   ├── figures/                 # 300 DPI publication-ready figures (ΔRPS comparison, LOGO ablation, SHAP, calibration, venue flips)
-│   ├── outputs/                 # Model comparison tables, significance tests, and 30 Jan 2027 predictions CSV
-│   └── COMP0036_Report.ipynb    # Master 7-section Jupyter Notebook mirroring the LaTeX report
-├── docs/                        # Ablation logs and study documentation
+│   ├── src/                             # Modular zero-odds pipeline (clean, eval, elo, data_*, features, models, ablation_shap, predict, plots)
+│   ├── data_cache/                      # Frozen December 2026 external snapshots (NASA POWER .csv.gz, OSRM, Transfermarkt, Understat/FPL xG, E0/E1)
+│   ├── tests/test_pipeline.py           # 8 acceptance suites (read-only SHA-256, zero-odds, regime isolation, 40d mutation leakage, COVID check, simplex, contract)
+│   ├── outputs/                         # Walk-forward metrics, significance tests, ablations, SHAP/perm importances, 30 Jan 2027 predictions, & 6 PNG figures
+│   ├── notebooks/COMP0036_NonElo_vs_Elo_Final.ipynb
+│   └── docs/FINAL_STUDY_REPORT.md
+├── requirements.txt
+├── .gitignore
+├── LICENSE
 └── README.md
+```

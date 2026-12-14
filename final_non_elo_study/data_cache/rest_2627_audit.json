@@ -1,0 +1,1255 @@
+{
+  "season": "2026/27",
+  "test_match_date": "2027-01-30",
+  "cutoff_date": "2026-12-21",
+  "source": "fpl_api",
+  "error": null,
+  "n_fixtures_pre_test": 220,
+  "n_clubs_covered": 20,
+  "last_match_date_before_test_by_club": {
+    "Arsenal": "2027-01-23",
+    "Aston Villa": "2027-01-23",
+    "Bournemouth": "2027-01-24",
+    "Brentford": "2027-01-24",
+    "Brighton": "2027-01-23",
+    "Chelsea": "2027-01-25",
+    "Coventry": "2027-01-24",
+    "Crystal Palace": "2027-01-24",
+    "Everton": "2027-01-24",
+    "Fulham": "2027-01-23",
+    "Hull": "2027-01-23",
+    "Ipswich": "2027-01-23",
+    "Leeds": "2027-01-25",
+    "Liverpool": "2027-01-24",
+    "Man City": "2027-01-23",
+    "Man United": "2027-01-24",
+    "Newcastle": "2027-01-23",
+    "Nott'm Forest": "2027-01-24",
+    "Sunderland": "2027-01-24",
+    "Tottenham": "2027-01-24"
+  },
+  "gw21_22_fixtures": [
+    {
+      "event": 21,
+      "match_date": "2027-01-16",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Man United"
+    },
+    {
+      "event": 21,
+      "match_date": "2027-01-16",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "event": 21,
+      "match_date": "2027-01-16",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Everton"
+    },
+    {
+      "event": 21,
+      "match_date": "2027-01-16",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "event": 21,
+      "match_date": "2027-01-16",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "event": 21,
+      "match_date": "2027-01-16",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "event": 21,
+      "match_date": "2027-01-16",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "event": 21,
+      "match_date": "2027-01-17",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "event": 21,
+      "match_date": "2027-01-17",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "event": 21,
+      "match_date": "2027-01-18",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "event": 22,
+      "match_date": "2027-01-23",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "event": 22,
+      "match_date": "2027-01-23",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Man City"
+    },
+    {
+      "event": 22,
+      "match_date": "2027-01-23",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "event": 22,
+      "match_date": "2027-01-23",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Hull"
+    },
+    {
+      "event": 22,
+      "match_date": "2027-01-24",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "event": 22,
+      "match_date": "2027-01-24",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "event": 22,
+      "match_date": "2027-01-24",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "event": 22,
+      "match_date": "2027-01-24",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "event": 22,
+      "match_date": "2027-01-24",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "event": 22,
+      "match_date": "2027-01-25",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Chelsea"
+    }
+  ],
+  "fixtures_pre_test": [
+    {
+      "match_date": "2026-08-21",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2026-08-22",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2026-08-22",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2026-08-22",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2026-08-22",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2026-08-22",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2026-08-23",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2026-08-23",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2026-08-23",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2026-08-24",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Chelsea"
+    },
+    {
+      "match_date": "2026-08-28",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2026-08-29",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2026-08-29",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2026-08-29",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2026-08-29",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2026-08-30",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2026-08-30",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2026-08-30",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2026-08-30",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2026-08-31",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2026-09-04",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2026-09-05",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2026-09-05",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2026-09-05",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2026-09-05",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2026-09-05",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2026-09-05",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2026-09-05",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2026-09-06",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Chelsea"
+    },
+    {
+      "match_date": "2026-09-06",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2026-09-12",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2026-09-12",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2026-09-12",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2026-09-12",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2026-09-12",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2026-09-12",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2026-09-12",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2026-09-13",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2026-09-13",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2026-09-14",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2026-09-18",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Chelsea"
+    },
+    {
+      "match_date": "2026-09-19",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2026-09-19",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2026-09-19",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2026-09-19",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2026-09-19",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2026-09-20",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2026-09-20",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2026-09-20",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2026-09-20",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2026-10-10",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2026-10-10",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2026-10-10",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2026-10-10",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2026-10-10",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2026-10-10",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2026-10-11",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2026-10-11",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2026-10-11",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2026-10-12",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2026-10-17",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2026-10-17",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Chelsea"
+    },
+    {
+      "match_date": "2026-10-17",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2026-10-17",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2026-10-17",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2026-10-18",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2026-10-18",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2026-10-18",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2026-10-18",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2026-10-19",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2026-10-23",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2026-10-24",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2026-10-24",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2026-10-24",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2026-10-24",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2026-10-25",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2026-10-25",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2026-10-25",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2026-10-25",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2026-10-25",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2026-10-31",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2026-10-31",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2026-10-31",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2026-10-31",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2026-10-31",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2026-10-31",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2026-10-31",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2026-10-31",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2026-11-01",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2026-11-02",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2026-11-06",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2026-11-07",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2026-11-07",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2026-11-07",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2026-11-07",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2026-11-08",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2026-11-08",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2026-11-08",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2026-11-08",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2026-11-08",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Chelsea"
+    },
+    {
+      "match_date": "2026-11-21",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2026-11-21",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2026-11-21",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2026-11-21",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2026-11-21",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2026-11-21",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2026-11-21",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2026-11-22",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2026-11-22",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2026-11-23",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2026-11-27",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Chelsea"
+    },
+    {
+      "match_date": "2026-11-28",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2026-11-28",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2026-11-28",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2026-11-29",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2026-11-29",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2026-11-29",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2026-11-29",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2026-11-29",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2026-11-29",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2026-12-01",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2026-12-02",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2026-12-02",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2026-12-02",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2026-12-02",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2026-12-02",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2026-12-02",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2026-12-02",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2026-12-02",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2026-12-03",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2026-12-05",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2026-12-05",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2026-12-05",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2026-12-05",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2026-12-05",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2026-12-05",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2026-12-05",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2026-12-06",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2026-12-06",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2026-12-06",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2026-12-12",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2026-12-12",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2026-12-12",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2026-12-12",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Chelsea"
+    },
+    {
+      "match_date": "2026-12-13",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2026-12-13",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2026-12-13",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2026-12-13",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2026-12-13",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2026-12-14",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2026-12-19",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2026-12-19",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2026-12-19",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2026-12-19",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2026-12-19",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2026-12-20",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2026-12-20",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2026-12-20",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2026-12-20",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2026-12-21",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2026-12-26",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2026-12-26",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2026-12-26",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2026-12-26",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2026-12-26",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2026-12-26",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2026-12-26",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2026-12-27",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Chelsea"
+    },
+    {
+      "match_date": "2026-12-27",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2026-12-27",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2026-12-29",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2026-12-29",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2026-12-29",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2026-12-30",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2026-12-30",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2026-12-30",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2026-12-30",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2026-12-30",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Chelsea"
+    },
+    {
+      "match_date": "2026-12-30",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2026-12-30",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2027-01-01",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2027-01-02",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2027-01-02",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2027-01-02",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2027-01-02",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2027-01-02",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2027-01-02",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2027-01-02",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2027-01-03",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2027-01-03",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2027-01-05",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2027-01-05",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2027-01-05",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2027-01-05",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2027-01-05",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2027-01-06",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Chelsea"
+    },
+    {
+      "match_date": "2027-01-06",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2027-01-06",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2027-01-06",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2027-01-07",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2027-01-16",
+      "HomeTeam": "Aston Villa",
+      "AwayTeam": "Man United"
+    },
+    {
+      "match_date": "2027-01-16",
+      "HomeTeam": "Chelsea",
+      "AwayTeam": "Sunderland"
+    },
+    {
+      "match_date": "2027-01-16",
+      "HomeTeam": "Coventry",
+      "AwayTeam": "Everton"
+    },
+    {
+      "match_date": "2027-01-16",
+      "HomeTeam": "Hull",
+      "AwayTeam": "Arsenal"
+    },
+    {
+      "match_date": "2027-01-16",
+      "HomeTeam": "Liverpool",
+      "AwayTeam": "Crystal Palace"
+    },
+    {
+      "match_date": "2027-01-16",
+      "HomeTeam": "Man City",
+      "AwayTeam": "Nott'm Forest"
+    },
+    {
+      "match_date": "2027-01-16",
+      "HomeTeam": "Newcastle",
+      "AwayTeam": "Fulham"
+    },
+    {
+      "match_date": "2027-01-17",
+      "HomeTeam": "Bournemouth",
+      "AwayTeam": "Ipswich"
+    },
+    {
+      "match_date": "2027-01-17",
+      "HomeTeam": "Tottenham",
+      "AwayTeam": "Leeds"
+    },
+    {
+      "match_date": "2027-01-18",
+      "HomeTeam": "Brentford",
+      "AwayTeam": "Brighton"
+    },
+    {
+      "match_date": "2027-01-23",
+      "HomeTeam": "Arsenal",
+      "AwayTeam": "Newcastle"
+    },
+    {
+      "match_date": "2027-01-23",
+      "HomeTeam": "Brighton",
+      "AwayTeam": "Man City"
+    },
+    {
+      "match_date": "2027-01-23",
+      "HomeTeam": "Fulham",
+      "AwayTeam": "Aston Villa"
+    },
+    {
+      "match_date": "2027-01-23",
+      "HomeTeam": "Ipswich",
+      "AwayTeam": "Hull"
+    },
+    {
+      "match_date": "2027-01-24",
+      "HomeTeam": "Crystal Palace",
+      "AwayTeam": "Tottenham"
+    },
+    {
+      "match_date": "2027-01-24",
+      "HomeTeam": "Everton",
+      "AwayTeam": "Brentford"
+    },
+    {
+      "match_date": "2027-01-24",
+      "HomeTeam": "Man United",
+      "AwayTeam": "Liverpool"
+    },
+    {
+      "match_date": "2027-01-24",
+      "HomeTeam": "Nott'm Forest",
+      "AwayTeam": "Bournemouth"
+    },
+    {
+      "match_date": "2027-01-24",
+      "HomeTeam": "Sunderland",
+      "AwayTeam": "Coventry"
+    },
+    {
+      "match_date": "2027-01-25",
+      "HomeTeam": "Leeds",
+      "AwayTeam": "Chelsea"
+    }
+  ]
+}

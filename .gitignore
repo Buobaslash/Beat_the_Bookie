@@ -1,0 +1,21 @@
+# Python & Jupyter artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Redundant archive & uncompressed files >= 25 MB (tracked as .csv.gz instead)
+Data_Files.zip
+LaTeX_Files.zip
+AssignmentGroup_*.pdf
+final_non_elo_study/data_cache/stadium_weather_daily.csv
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tmp

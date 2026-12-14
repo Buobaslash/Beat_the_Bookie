@@ -1,0 +1,15 @@
+{
+  "cutoff_date": "2026-12-21",
+  "total_real_xg_matches": 4700,
+  "understat_matches": 4560,
+  "fpl_opta_calibrated_matches": 140,
+  "fpl_to_understat_scale": 1.08791,
+  "fpl_calibration_overlap_seasons": [
+    "2023/24",
+    "2024/25"
+  ],
+  "fpl_calibration_overlap_matches": 760,
+  "fpl_calibration_team_corr": 0.94298,
+  "min_date": "2014-08-16",
+  "max_date": "2026-12-06"
+}

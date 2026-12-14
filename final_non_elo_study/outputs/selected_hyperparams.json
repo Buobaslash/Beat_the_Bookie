@@ -1,0 +1,776 @@
+{
+  "MAIN_NO_ELO_LR": {
+    "regime": "MAIN_NO_ELO",
+    "model_family": "LR",
+    "n_features": 54,
+    "lead_days": 40,
+    "overall_oof_rps": 0.200786,
+    "consensus": {
+      "h_feat": 60.0,
+      "H_sample": "inf",
+      "hyperparams": {
+        "C": 0.01
+      }
+    },
+    "per_fold": [
+      {
+        "season": "2018/19",
+        "n_train": 2280,
+        "n_val": 380,
+        "outer_ref_date": "2018-07-01",
+        "h_feat": 120.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.202493,
+        "outer_rps": 0.18552
+      },
+      {
+        "season": "2019/20",
+        "n_train": 2660,
+        "n_val": 380,
+        "outer_ref_date": "2019-06-30",
+        "h_feat": 365.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.190454,
+        "outer_rps": 0.20083
+      },
+      {
+        "season": "2020/21",
+        "n_train": 3040,
+        "n_val": 380,
+        "outer_ref_date": "2020-08-03",
+        "h_feat": 180.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.193336,
+        "outer_rps": 0.221813
+      },
+      {
+        "season": "2021/22",
+        "n_train": 3420,
+        "n_val": 380,
+        "outer_ref_date": "2021-07-04",
+        "h_feat": 180.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.202656,
+        "outer_rps": 0.195924
+      },
+      {
+        "season": "2022/23",
+        "n_train": 3800,
+        "n_val": 380,
+        "outer_ref_date": "2022-06-26",
+        "h_feat": 120.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.206268,
+        "outer_rps": 0.202903
+      },
+      {
+        "season": "2023/24",
+        "n_train": 4180,
+        "n_val": 380,
+        "outer_ref_date": "2023-07-02",
+        "h_feat": 60.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.206118,
+        "outer_rps": 0.189098
+      },
+      {
+        "season": "2024/25",
+        "n_train": 4560,
+        "n_val": 380,
+        "outer_ref_date": "2024-07-07",
+        "h_feat": 60.0,
+        "H_sample": 4.0,
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.195241,
+        "outer_rps": 0.199798
+      },
+      {
+        "season": "2025/26",
+        "n_train": 4940,
+        "n_val": 380,
+        "outer_ref_date": "2025-07-06",
+        "h_feat": 60.0,
+        "H_sample": 4.0,
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.196388,
+        "outer_rps": 0.210403
+      }
+    ]
+  },
+  "MAIN_NO_ELO_GBDT": {
+    "regime": "MAIN_NO_ELO",
+    "model_family": "GBDT",
+    "n_features": 54,
+    "lead_days": 40,
+    "overall_oof_rps": 0.201985,
+    "consensus": {
+      "h_feat": 120.0,
+      "H_sample": "inf",
+      "hyperparams": {
+        "max_depth": 2,
+        "min_samples_leaf": 40,
+        "l2_regularization": 30.0
+      }
+    },
+    "per_fold": [
+      {
+        "season": "2018/19",
+        "n_train": 2280,
+        "n_val": 380,
+        "outer_ref_date": "2018-07-01",
+        "h_feat": 180.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 40,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.205105,
+        "outer_rps": 0.189933
+      },
+      {
+        "season": "2019/20",
+        "n_train": 2660,
+        "n_val": 380,
+        "outer_ref_date": "2019-06-30",
+        "h_feat": 365.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 40,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.193979,
+        "outer_rps": 0.199472
+      },
+      {
+        "season": "2020/21",
+        "n_train": 3040,
+        "n_val": 380,
+        "outer_ref_date": "2020-08-03",
+        "h_feat": 365.0,
+        "H_sample": 2.0,
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 40,
+          "l2_regularization": 10.0
+        },
+        "inner_rps": 0.194617,
+        "outer_rps": 0.222719
+      },
+      {
+        "season": "2021/22",
+        "n_train": 3420,
+        "n_val": 380,
+        "outer_ref_date": "2021-07-04",
+        "h_feat": 120.0,
+        "H_sample": 3.0,
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 40,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.201839,
+        "outer_rps": 0.197839
+      },
+      {
+        "season": "2022/23",
+        "n_train": 3800,
+        "n_val": 380,
+        "outer_ref_date": "2022-06-26",
+        "h_feat": 120.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.204761,
+        "outer_rps": 0.20481
+      },
+      {
+        "season": "2023/24",
+        "n_train": 4180,
+        "n_val": 380,
+        "outer_ref_date": "2023-07-02",
+        "h_feat": 120.0,
+        "H_sample": 4.0,
+        "hyperparams": {
+          "max_depth": 3,
+          "min_samples_leaf": 40,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.206189,
+        "outer_rps": 0.190939
+      },
+      {
+        "season": "2024/25",
+        "n_train": 4560,
+        "n_val": 380,
+        "outer_ref_date": "2024-07-07",
+        "h_feat": 120.0,
+        "H_sample": 4.0,
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 40,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.197329,
+        "outer_rps": 0.199777
+      },
+      {
+        "season": "2025/26",
+        "n_train": 4940,
+        "n_val": 380,
+        "outer_ref_date": "2025-07-06",
+        "h_feat": 60.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 40,
+          "l2_regularization": 1.0
+        },
+        "inner_rps": 0.196925,
+        "outer_rps": 0.210394
+      }
+    ]
+  },
+  "CLEAN_NO_ELO_NO_PR_LR": {
+    "regime": "CLEAN_NO_ELO_NO_PR",
+    "model_family": "LR",
+    "n_features": 50,
+    "lead_days": 40,
+    "overall_oof_rps": 0.201173,
+    "consensus": {
+      "h_feat": 60.0,
+      "H_sample": "inf",
+      "hyperparams": {
+        "C": 0.01
+      }
+    },
+    "per_fold": [
+      {
+        "season": "2018/19",
+        "n_train": 2280,
+        "n_val": 380,
+        "outer_ref_date": "2018-07-01",
+        "h_feat": 120.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.202382,
+        "outer_rps": 0.185975
+      },
+      {
+        "season": "2019/20",
+        "n_train": 2660,
+        "n_val": 380,
+        "outer_ref_date": "2019-06-30",
+        "h_feat": 365.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.1899,
+        "outer_rps": 0.200489
+      },
+      {
+        "season": "2020/21",
+        "n_train": 3040,
+        "n_val": 380,
+        "outer_ref_date": "2020-08-03",
+        "h_feat": 180.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.193239,
+        "outer_rps": 0.220682
+      },
+      {
+        "season": "2021/22",
+        "n_train": 3420,
+        "n_val": 380,
+        "outer_ref_date": "2021-07-04",
+        "h_feat": 180.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.202189,
+        "outer_rps": 0.196144
+      },
+      {
+        "season": "2022/23",
+        "n_train": 3800,
+        "n_val": 380,
+        "outer_ref_date": "2022-06-26",
+        "h_feat": 120.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.205778,
+        "outer_rps": 0.20455
+      },
+      {
+        "season": "2023/24",
+        "n_train": 4180,
+        "n_val": 380,
+        "outer_ref_date": "2023-07-02",
+        "h_feat": 60.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.206653,
+        "outer_rps": 0.189739
+      },
+      {
+        "season": "2024/25",
+        "n_train": 4560,
+        "n_val": 380,
+        "outer_ref_date": "2024-07-07",
+        "h_feat": 60.0,
+        "H_sample": 4.0,
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.196403,
+        "outer_rps": 0.201077
+      },
+      {
+        "season": "2025/26",
+        "n_train": 4940,
+        "n_val": 380,
+        "outer_ref_date": "2025-07-06",
+        "h_feat": 60.0,
+        "H_sample": 4.0,
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.197758,
+        "outer_rps": 0.210731
+      }
+    ]
+  },
+  "CLEAN_NO_ELO_NO_PR_GBDT": {
+    "regime": "CLEAN_NO_ELO_NO_PR",
+    "model_family": "GBDT",
+    "n_features": 50,
+    "lead_days": 40,
+    "overall_oof_rps": 0.20196,
+    "consensus": {
+      "h_feat": 120.0,
+      "H_sample": "inf",
+      "hyperparams": {
+        "max_depth": 2,
+        "min_samples_leaf": 20,
+        "l2_regularization": 10.0
+      }
+    },
+    "per_fold": [
+      {
+        "season": "2018/19",
+        "n_train": 2280,
+        "n_val": 380,
+        "outer_ref_date": "2018-07-01",
+        "h_feat": 180.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 40,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.205569,
+        "outer_rps": 0.190406
+      },
+      {
+        "season": "2019/20",
+        "n_train": 2660,
+        "n_val": 380,
+        "outer_ref_date": "2019-06-30",
+        "h_feat": 180.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 40,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.194092,
+        "outer_rps": 0.199018
+      },
+      {
+        "season": "2020/21",
+        "n_train": 3040,
+        "n_val": 380,
+        "outer_ref_date": "2020-08-03",
+        "h_feat": 180.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 10.0
+        },
+        "inner_rps": 0.196855,
+        "outer_rps": 0.217844
+      },
+      {
+        "season": "2021/22",
+        "n_train": 3420,
+        "n_val": 380,
+        "outer_ref_date": "2021-07-04",
+        "h_feat": 120.0,
+        "H_sample": 3.0,
+        "hyperparams": {
+          "max_depth": 3,
+          "min_samples_leaf": 20,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.201358,
+        "outer_rps": 0.199663
+      },
+      {
+        "season": "2022/23",
+        "n_train": 3800,
+        "n_val": 380,
+        "outer_ref_date": "2022-06-26",
+        "h_feat": 120.0,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 10.0
+        },
+        "inner_rps": 0.204649,
+        "outer_rps": 0.207961
+      },
+      {
+        "season": "2023/24",
+        "n_train": 4180,
+        "n_val": 380,
+        "outer_ref_date": "2023-07-02",
+        "h_feat": 120.0,
+        "H_sample": 4.0,
+        "hyperparams": {
+          "max_depth": 3,
+          "min_samples_leaf": 40,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.207275,
+        "outer_rps": 0.191847
+      },
+      {
+        "season": "2024/25",
+        "n_train": 4560,
+        "n_val": 380,
+        "outer_ref_date": "2024-07-07",
+        "h_feat": 120.0,
+        "H_sample": 4.0,
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 10.0
+        },
+        "inner_rps": 0.198845,
+        "outer_rps": 0.200938
+      },
+      {
+        "season": "2025/26",
+        "n_train": 4940,
+        "n_val": 380,
+        "outer_ref_date": "2025-07-06",
+        "h_feat": 120.0,
+        "H_sample": 4.0,
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 10.0
+        },
+        "inner_rps": 0.1997,
+        "outer_rps": 0.208003
+      }
+    ]
+  },
+  "BENCH_ELO_ONLY_LR": {
+    "regime": "BENCH_ELO_ONLY",
+    "model_family": "LR",
+    "n_features": 6,
+    "lead_days": 40,
+    "overall_oof_rps": 0.203916,
+    "consensus": {
+      "h_feat": null,
+      "H_sample": "inf",
+      "hyperparams": {
+        "C": 0.01
+      }
+    },
+    "per_fold": [
+      {
+        "season": "2018/19",
+        "n_train": 2280,
+        "n_val": 380,
+        "outer_ref_date": "2018-07-01",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.03
+        },
+        "inner_rps": 0.198316,
+        "outer_rps": 0.188633
+      },
+      {
+        "season": "2019/20",
+        "n_train": 2660,
+        "n_val": 380,
+        "outer_ref_date": "2019-06-30",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 1.0
+        },
+        "inner_rps": 0.18976,
+        "outer_rps": 0.201584
+      },
+      {
+        "season": "2020/21",
+        "n_train": 3040,
+        "n_val": 380,
+        "outer_ref_date": "2020-08-03",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.1
+        },
+        "inner_rps": 0.193611,
+        "outer_rps": 0.224043
+      },
+      {
+        "season": "2021/22",
+        "n_train": 3420,
+        "n_val": 380,
+        "outer_ref_date": "2021-07-04",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.204679,
+        "outer_rps": 0.196475
+      },
+      {
+        "season": "2022/23",
+        "n_train": 3800,
+        "n_val": 380,
+        "outer_ref_date": "2022-06-26",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.207175,
+        "outer_rps": 0.205588
+      },
+      {
+        "season": "2023/24",
+        "n_train": 4180,
+        "n_val": 380,
+        "outer_ref_date": "2023-07-02",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.01
+        },
+        "inner_rps": 0.208601,
+        "outer_rps": 0.192224
+      },
+      {
+        "season": "2024/25",
+        "n_train": 4560,
+        "n_val": 380,
+        "outer_ref_date": "2024-07-07",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 0.3
+        },
+        "inner_rps": 0.197982,
+        "outer_rps": 0.208187
+      },
+      {
+        "season": "2025/26",
+        "n_train": 4940,
+        "n_val": 380,
+        "outer_ref_date": "2025-07-06",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "C": 1.0
+        },
+        "inner_rps": 0.201959,
+        "outer_rps": 0.214597
+      }
+    ]
+  },
+  "BENCH_ELO_ONLY_GBDT": {
+    "regime": "BENCH_ELO_ONLY",
+    "model_family": "GBDT",
+    "n_features": 6,
+    "lead_days": 40,
+    "overall_oof_rps": 0.206972,
+    "consensus": {
+      "h_feat": null,
+      "H_sample": "inf",
+      "hyperparams": {
+        "max_depth": 2,
+        "min_samples_leaf": 20,
+        "l2_regularization": 30.0
+      }
+    },
+    "per_fold": [
+      {
+        "season": "2018/19",
+        "n_train": 2280,
+        "n_val": 380,
+        "outer_ref_date": "2018-07-01",
+        "h_feat": null,
+        "H_sample": 3.0,
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.201302,
+        "outer_rps": 0.193494
+      },
+      {
+        "season": "2019/20",
+        "n_train": 2660,
+        "n_val": 380,
+        "outer_ref_date": "2019-06-30",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.191097,
+        "outer_rps": 0.208322
+      },
+      {
+        "season": "2020/21",
+        "n_train": 3040,
+        "n_val": 380,
+        "outer_ref_date": "2020-08-03",
+        "h_feat": null,
+        "H_sample": 2.0,
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 40,
+          "l2_regularization": 10.0
+        },
+        "inner_rps": 0.196652,
+        "outer_rps": 0.232041
+      },
+      {
+        "season": "2021/22",
+        "n_train": 3420,
+        "n_val": 380,
+        "outer_ref_date": "2021-07-04",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 40,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.209023,
+        "outer_rps": 0.197706
+      },
+      {
+        "season": "2022/23",
+        "n_train": 3800,
+        "n_val": 380,
+        "outer_ref_date": "2022-06-26",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 10.0
+        },
+        "inner_rps": 0.210513,
+        "outer_rps": 0.208295
+      },
+      {
+        "season": "2023/24",
+        "n_train": 4180,
+        "n_val": 380,
+        "outer_ref_date": "2023-07-02",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.210177,
+        "outer_rps": 0.192035
+      },
+      {
+        "season": "2024/25",
+        "n_train": 4560,
+        "n_val": 380,
+        "outer_ref_date": "2024-07-07",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.198926,
+        "outer_rps": 0.208488
+      },
+      {
+        "season": "2025/26",
+        "n_train": 4940,
+        "n_val": 380,
+        "outer_ref_date": "2025-07-06",
+        "h_feat": null,
+        "H_sample": "inf",
+        "hyperparams": {
+          "max_depth": 2,
+          "min_samples_leaf": 20,
+          "l2_regularization": 30.0
+        },
+        "inner_rps": 0.20261,
+        "outer_rps": 0.215392
+      }
+    ]
+  }
+}

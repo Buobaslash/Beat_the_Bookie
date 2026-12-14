@@ -1,0 +1,337 @@
+{
+  "download_meta": {
+    "cutoff_date": "2026-12-21",
+    "total_real_xg_matches": 4700,
+    "understat_matches": 4560,
+    "fpl_opta_calibrated_matches": 140,
+    "fpl_to_understat_scale": 1.08791,
+    "fpl_calibration_overlap_seasons": [
+      "2023/24",
+      "2024/25"
+    ],
+    "fpl_calibration_overlap_matches": 760,
+    "fpl_calibration_team_corr": 0.94298,
+    "min_date": "2014-08-16",
+    "max_date": "2026-12-06"
+  },
+  "proxy_fit_audit": {
+    "proxy_fit_cutoff_date": "2018-07-01",
+    "sot_ref_hst_mean": 4.7663,
+    "sot_ref_ast_mean": 3.8142,
+    "proxy_fit_matches": 1520,
+    "proxy_coefs": [
+      0.054122,
+      0.073165,
+      -0.019042,
+      -0.007366,
+      0.064501
+    ],
+    "proxy_intercept": -0.658613,
+    "proxy_train_mae": 0.4476,
+    "proxy_train_corr": 0.6904
+  },
+  "eval_2018_2025_summary": {
+    "total_matches": 3040,
+    "real_xg_matches": 3040,
+    "real_xg_pct": 100.0
+  },
+  "per_season": {
+    "2000/01": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.372,
+      "mean_away_xg": 1.0269
+    },
+    "2001/02": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.3362,
+      "mean_away_xg": 1.0267
+    },
+    "2002/03": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.3608,
+      "mean_away_xg": 1.0421
+    },
+    "2003/04": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.3689,
+      "mean_away_xg": 1.0662
+    },
+    "2004/05": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.3694,
+      "mean_away_xg": 1.0587
+    },
+    "2005/06": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.3489,
+      "mean_away_xg": 1.0336
+    },
+    "2006/07": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.385,
+      "mean_away_xg": 1.0507
+    },
+    "2007/08": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.3695,
+      "mean_away_xg": 1.0731
+    },
+    "2008/09": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.4218,
+      "mean_away_xg": 1.0889
+    },
+    "2009/10": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.4268,
+      "mean_away_xg": 1.0923
+    },
+    "2010/11": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.4112,
+      "mean_away_xg": 1.0954
+    },
+    "2011/12": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.4551,
+      "mean_away_xg": 1.1217
+    },
+    "2012/13": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.4425,
+      "mean_away_xg": 1.1087
+    },
+    "2013/14": {
+      "total_matches": 380,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 0,
+      "real_xg_pct": 0.0,
+      "poisson_proxy": 380,
+      "proxy_pct": 100.0,
+      "mean_home_xg": 1.5502,
+      "mean_away_xg": 1.1524
+    },
+    "2014/15": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.4788,
+      "mean_away_xg": 1.0647
+    },
+    "2015/16": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.4215,
+      "mean_away_xg": 1.1601
+    },
+    "2016/17": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.4584,
+      "mean_away_xg": 1.1299
+    },
+    "2017/18": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.4968,
+      "mean_away_xg": 1.1136
+    },
+    "2018/19": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.593,
+      "mean_away_xg": 1.2629
+    },
+    "2019/20": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.5347,
+      "mean_away_xg": 1.316
+    },
+    "2020/21": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.4312,
+      "mean_away_xg": 1.3038
+    },
+    "2021/22": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.56,
+      "mean_away_xg": 1.2787
+    },
+    "2022/23": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.6691,
+      "mean_away_xg": 1.2955
+    },
+    "2023/24": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.922,
+      "mean_away_xg": 1.4585
+    },
+    "2024/25": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.6942,
+      "mean_away_xg": 1.5076
+    },
+    "2025/26": {
+      "total_matches": 380,
+      "understat_real_xg": 380,
+      "fpl_opta_calibrated_xg": 0,
+      "total_real_xg": 380,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.6946,
+      "mean_away_xg": 1.3643
+    },
+    "2026/27": {
+      "total_matches": 140,
+      "understat_real_xg": 0,
+      "fpl_opta_calibrated_xg": 140,
+      "total_real_xg": 140,
+      "real_xg_pct": 100.0,
+      "poisson_proxy": 0,
+      "proxy_pct": 0.0,
+      "mean_home_xg": 1.7959,
+      "mean_away_xg": 1.4602
+    }
+  }
+}

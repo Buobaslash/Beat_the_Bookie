@@ -1,0 +1,202 @@
+{
+  "test_match_date": "2027-01-30",
+  "forecast_freeze_cutoff_date": "2026-12-21",
+  "lead_days": 40,
+  "supervised_training_separation": {
+    "supervised_seasons": "2012/13..2025/26",
+    "n_supervised_matches": 5320,
+    "max_supervised_match_date": "2026-05-24",
+    "sample_weight_anchor_date": "2026-12-21",
+    "state_history_note": "Model weights are fitted strictly on clean supervised EPL history (2012/13-2025/26, N=5,320). Test-fixture dynamic features (weather resilience, travel load, xG, PageRank, Elo, managers) incorporate all historical match and event state strictly < 2026-12-21, including 140 played 2026/27 E0 matches, E1 ledger results, calibrated 2026/27 FPL/Opta xG, and pre-cutoff December 2026 manager appointments.",
+    "e0_2627_matches_in_state": 140,
+    "combined_ledger_rows_in_state": 24612,
+    "real_xg_matches_in_state": 4700
+  },
+  "model_selection": {
+    "selection_rule": "Minimum 8-fold walk-forward OOF RPS (2018/19-2025/26, N=3,040, 40-day cutoff) among Non-Elo regimes (MAIN_NO_ELO, CLEAN_NO_ELO_NO_PR) across LR and GBDT, tie-broken by OOF log_loss.",
+    "winning_non_elo_model": "MAIN_NO_ELO_LR",
+    "winning_non_elo_oof_rps": 0.2007861345350761,
+    "winning_non_elo_oof_log_loss": 0.9750056243721864,
+    "winning_elo_model": "BENCH_ELO_ONLY_LR",
+    "winning_elo_oof_rps": 0.2039164952793582,
+    "winning_elo_oof_log_loss": 0.9816251277174064,
+    "all_model_oof_rps": {
+      "MAIN_NO_ELO_LR": 0.200786,
+      "CLEAN_NO_ELO_NO_PR_LR": 0.201173,
+      "BENCH_ELO_ONLY_LR": 0.203916,
+      "MAIN_NO_ELO_GBDT": 0.201985,
+      "CLEAN_NO_ELO_NO_PR_GBDT": 0.20196,
+      "BENCH_ELO_ONLY_GBDT": 0.206972,
+      "FRQ": 0.234209,
+      "UNI": 0.239401
+    }
+  },
+  "refitted_models": {
+    "MAIN_NO_ELO_LR": {
+      "regime": "MAIN_NO_ELO",
+      "model_family": "LR",
+      "n_features": 54,
+      "n_train_supervised": 5320,
+      "h_feat_used": 60.0,
+      "H_sample_used": "inf",
+      "hyperparams_used": {
+        "C": 0.01
+      },
+      "effective_sample_weight_sum": 5320.0,
+      "official_picks": [
+        "H",
+        "H",
+        "H",
+        "H",
+        "A",
+        "A",
+        "H",
+        "H",
+        "A",
+        "H"
+      ]
+    },
+    "MAIN_NO_ELO_GBDT": {
+      "regime": "MAIN_NO_ELO",
+      "model_family": "GBDT",
+      "n_features": 54,
+      "n_train_supervised": 5320,
+      "h_feat_used": 120.0,
+      "H_sample_used": "inf",
+      "hyperparams_used": {
+        "max_depth": 2,
+        "min_samples_leaf": 40,
+        "l2_regularization": 30.0
+      },
+      "effective_sample_weight_sum": 5320.0,
+      "official_picks": [
+        "H",
+        "H",
+        "H",
+        "H",
+        "A",
+        "A",
+        "H",
+        "H",
+        "A",
+        "H"
+      ]
+    },
+    "CLEAN_NO_ELO_NO_PR_LR": {
+      "regime": "CLEAN_NO_ELO_NO_PR",
+      "model_family": "LR",
+      "n_features": 50,
+      "n_train_supervised": 5320,
+      "h_feat_used": 60.0,
+      "H_sample_used": "inf",
+      "hyperparams_used": {
+        "C": 0.01
+      },
+      "effective_sample_weight_sum": 5320.0,
+      "official_picks": [
+        "H",
+        "H",
+        "H",
+        "H",
+        "A",
+        "A",
+        "H",
+        "H",
+        "H",
+        "H"
+      ]
+    },
+    "CLEAN_NO_ELO_NO_PR_GBDT": {
+      "regime": "CLEAN_NO_ELO_NO_PR",
+      "model_family": "GBDT",
+      "n_features": 50,
+      "n_train_supervised": 5320,
+      "h_feat_used": 120.0,
+      "H_sample_used": "inf",
+      "hyperparams_used": {
+        "max_depth": 2,
+        "min_samples_leaf": 20,
+        "l2_regularization": 10.0
+      },
+      "effective_sample_weight_sum": 5320.0,
+      "official_picks": [
+        "H",
+        "H",
+        "H",
+        "H",
+        "A",
+        "A",
+        "H",
+        "H",
+        "H",
+        "H"
+      ]
+    },
+    "BENCH_ELO_ONLY_LR": {
+      "regime": "BENCH_ELO_ONLY",
+      "model_family": "LR",
+      "n_features": 6,
+      "n_train_supervised": 5320,
+      "h_feat_used": null,
+      "H_sample_used": "inf",
+      "hyperparams_used": {
+        "C": 0.01
+      },
+      "effective_sample_weight_sum": 5320.0,
+      "official_picks": [
+        "H",
+        "H",
+        "H",
+        "H",
+        "A",
+        "A",
+        "H",
+        "H",
+        "H",
+        "H"
+      ]
+    },
+    "BENCH_ELO_ONLY_GBDT": {
+      "regime": "BENCH_ELO_ONLY",
+      "model_family": "GBDT",
+      "n_features": 6,
+      "n_train_supervised": 5320,
+      "h_feat_used": null,
+      "H_sample_used": "inf",
+      "hyperparams_used": {
+        "max_depth": 2,
+        "min_samples_leaf": 20,
+        "l2_regularization": 30.0
+      },
+      "effective_sample_weight_sum": 5320.0,
+      "official_picks": [
+        "H",
+        "H",
+        "H",
+        "H",
+        "A",
+        "H",
+        "H",
+        "H",
+        "H",
+        "H"
+      ]
+    }
+  },
+  "submission_verification": {
+    "n_rows": 10,
+    "columns": [
+      "Date",
+      "HomeTeam",
+      "AwayTeam",
+      "FTR"
+    ],
+    "matches_sample_submission_keys": true,
+    "class_counts": {
+      "H": 7,
+      "A": 3
+    },
+    "zero_odds_verified": true,
+    "zero_nans_verified": true
+  }
+}
