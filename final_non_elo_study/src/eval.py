@@ -20,6 +20,7 @@ from src.config import (
     CLASSES,
     COMMON_START_SEASON,
     EVAL_START_SEASON,
+    IDX_TO_CLASS,
     LEAD_DAYS,
     RANDOM_SEED,
     season_start_year,
@@ -408,7 +409,7 @@ def paired_block_bootstrap(
     n_boot: int = 1000,
     seed: int = RANDOM_SEED,
 ) -> dict[str, float | int]:
-    """Chronological moving/calendar 28-day block bootstrap on ``d = loss_a - loss_b``.
+    """Non-overlapping 28-day calendar-block bootstrap on ``d = loss_a - loss_b``.
 
     Negative ``mean_diff`` means model A outperforms model B.
     """
@@ -475,6 +476,89 @@ def predict_frq(y_train: Any, n_val: int, alpha: float = 1.0) -> np.ndarray:
     counts = np.bincount(y, minlength=3).astype(np.float64)
     probs = (counts + alpha) / (len(y) + 3.0 * alpha)
     return np.tile(probs, (n_val, 1))
+
+
+def predict_with_draw_rule(
+    probs: Any,
+    draw_thresh: float,
+    margin_thresh: float,
+    as_labels: bool = False,
+) -> np.ndarray:
+    """Post-processing draw-predicting decision rule (leaves p_H, p_D, p_A unchanged).
+
+    Predicts ``D`` when ``p_D >= draw_thresh`` AND ``abs(p_H - p_A) <= margin_thresh``;
+    otherwise predicts ``H`` if ``p_H >= p_A`` else ``A``.
+    """
+    p = validate_probs(probs)
+    is_draw = (p[:, 1] >= float(draw_thresh)) & (
+        np.abs(p[:, 0] - p[:, 2]) <= float(margin_thresh)
+    )
+    pred_idx = np.where(is_draw, 1, np.where(p[:, 0] >= p[:, 2], 0, 2)).astype(np.int64)
+    if as_labels:
+        return np.array([IDX_TO_CLASS[int(k)] for k in pred_idx], dtype=object)
+    return pred_idx
+
+
+def tune_draw_decision_rule(
+    y_true: Any,
+    probs: Any,
+    draw_grid: np.ndarray | None = None,
+    margin_grid: np.ndarray | None = None,
+    max_acc_drop: float | None = 0.02,
+) -> dict[str, Any]:
+    """Tune (draw_thresh, margin_thresh) strictly on OOF validation probabilities.
+
+    Maximizes macro-F1 (tie-broken by accuracy, then draw-F1) subject to an optional
+    accuracy guardrail ``acc >= argmax_acc - max_acc_drop``. Does not modify ``probs``.
+    """
+    y = encode_outcomes(y_true)
+    p = validate_probs(probs, n_expected=len(y))
+
+    argmax_pred = np.argmax(p, axis=1)
+    base_acc = float(np.mean(argmax_pred == y))
+    base_macro_f1 = float(f1_score(y, argmax_pred, average="macro", zero_division=0))
+    base_draw_f1 = float(f1_score((y == 1).astype(int), (argmax_pred == 1).astype(int), zero_division=0))
+    base_draw_count = int(np.sum(argmax_pred == 1))
+
+    if draw_grid is None:
+        draw_grid = np.round(np.arange(0.20, 0.361, 0.005), 4)
+    if margin_grid is None:
+        margin_grid = np.round(np.arange(0.02, 0.401, 0.01), 4)
+
+    min_acc = -1.0 if max_acc_drop is None else (base_acc - float(max_acc_drop))
+    best: dict[str, Any] | None = None
+    best_key: tuple[float, float, float] | None = None
+
+    for dt in draw_grid:
+        for mt in margin_grid:
+            pred = predict_with_draw_rule(p, float(dt), float(mt), as_labels=False)
+            acc = float(np.mean(pred == y))
+            if acc < min_acc:
+                continue
+            mf1 = float(f1_score(y, pred, average="macro", zero_division=0))
+            df1 = float(f1_score((y == 1).astype(int), (pred == 1).astype(int), zero_division=0))
+            key = (mf1, acc, df1)
+            if best_key is None or key > best_key:
+                best_key = key
+                best = {
+                    "draw_thresh": float(dt),
+                    "margin_thresh": float(mt),
+                    "macro_f1": mf1,
+                    "draw_f1": df1,
+                    "accuracy": acc,
+                    "n_draws_pred": int(np.sum(pred == 1)),
+                    "n_draws_actual": int(np.sum(y == 1)),
+                    "n_matches": int(len(y)),
+                    "max_acc_drop": max_acc_drop,
+                    "argmax_macro_f1": base_macro_f1,
+                    "argmax_draw_f1": base_draw_f1,
+                    "argmax_accuracy": base_acc,
+                    "argmax_n_draws_pred": base_draw_count,
+                }
+
+    if best is None:
+        raise RuntimeError("No threshold pair satisfied the accuracy guardrail.")
+    return best
 
 
 if __name__ == "__main__":

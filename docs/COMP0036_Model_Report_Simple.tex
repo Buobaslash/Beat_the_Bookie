@@ -1,0 +1,440 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{uclblue}{RGB}{15, 76, 129}
+\definecolor{mutedgray}{RGB}{90, 90, 90}
+
+\setlength{\parskip}{6pt}
+\setlength{\parindent}{0pt}
+
+\title{
+  \vspace{1.0cm}
+  {\LARGE\bfseries\color{uclblue} Forecasting English Premier League Matches\\40 Days Ahead Without Betting Odds}\\[0.6em]
+  {\large\color{mutedgray} A Plain-English Guide to Our Non-Elo Structural \& Contextual Model vs.\ Goal-Based Elo}
+}
+\author{COMP0036 --- Machine Learning and Neural Computing (UCL)}
+\date{Forecast Freeze Cutoff: 21 December 2026 \quad|\quad Target Matchday: 30 January 2027}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{abstract}
+\noindent
+This report explains, in plain English, how our football forecasting system predicts English Premier League (EPL) match outcomes (\textbf{H}ome win, \textbf{D}raw, or \textbf{A}way win) \textbf{40 days in advance} without using any betting-market odds. We built two rich feature models---one with 54 non-Elo features (\texttt{MAIN\_NO\_ELO}) and a stricter 50-feature version (\texttt{CLEAN\_NO\_ELO\_NO\_PR}) that also removes win/loss graph rankings---and tested them against a well-known \textbf{Goal-Based Elo} benchmark (\texttt{BENCH\_ELO\_ONLY}, 6 features) and two simple baselines (\texttt{UNI}, \texttt{FRQ}). Across eight full seasons of strict walk-forward testing (2018/19--2025/26, 3,040 matches), our winning model (\texttt{MAIN\_NO\_ELO\_LR}) achieves a Ranked Probability Score (RPS) of \textbf{0.2008} (53.75\% accuracy, 0.9750 Log Loss, 1.4066 bits Ignorance, 0.5779 Brier), significantly beating Goal-Based Elo (\textbf{0.2039} RPS, 53.03\% accuracy; HAC DM $p = 0.0058$; 95\% non-overlapping 28-day calendar-block bootstrap CI $[-0.00536, -0.00088]$). We present full classification diagnostics (confusion matrices, per-class precision/recall/F1, balanced accuracy, Macro-F1, and Weighted-F1) comparing naive \texttt{argmax} with our post-hoc \textbf{Option B} draw decision rule, alongside calibration curves, feature importance, Leave-One-Group-Out (LOGO) ablations, season-by-season stability, Venue-Flip sensitivity, and our 10 predictions for \textbf{30 January 2027}.
+\end{abstract}
+
+\vspace{0.6cm}
+\tableofcontents
+\newpage
+
+% =============================================================================
+\section{Plain-English Summary}
+% =============================================================================
+
+Predicting a football match the night before kickoff is hard enough; predicting it \textbf{40 days before kickoff} without peeking at bookmaker odds is even harder. Our goal was to answer one clear question:
+
+\begin{quote}
+\itshape
+Can a machine learning model built from real-world football context---expected goals (xG), squad value, manager tenure, home crowds, travel distance, rest days, and stadium weather---outperform a classic Goal-Based Elo rating system at a 40-day forecast horizon?
+\end{quote}
+
+\textbf{Main Takeaway:} Yes. Over 3,040 unseen Premier League matches across eight seasons (2018/19 through 2025/26), our L2 Multinomial Logistic Regression model using non-Elo features (\texttt{MAIN\_NO\_ELO\_LR}) achieved an average \textbf{RPS of 0.2008} (lower is better), beating the tuned Goal-Based Elo benchmark (\texttt{BENCH\_ELO\_ONLY\_LR}, \textbf{0.2039}) by $-0.00313$ RPS points (statistically significant at $p = 0.0058$). Even when we strip out our network-based PageRank feature to eliminate any overlap with Elo (\texttt{CLEAN\_NO\_ELO\_NO\_PR\_LR}), the model still scores \textbf{0.2012} and beats Elo ($p = 0.0159$).
+
+% =============================================================================
+\section{Data Hygiene \& the 40-Day Rule (No Peeking)}
+% =============================================================================
+
+\subsection{Cleaning the Historical Data}
+Our core training dataset is \texttt{Data\_Files/epl-training.csv} (9,981 raw rows covering 2000/01--2025/26). Before any model sees it, \texttt{src/clean.py} performs six automatic hygiene checks:
+\begin{enumerate}
+  \item \textbf{Strict Zero-Odds Rule:} Only 22 match-statistic columns (dates, teams, goals, shots, corners, fouls, cards, referee) are ever read. A regex guard blocks any betting or bookmaker column.
+  \item \textbf{Blank Row Removal:} Drops one empty separator row at raw index 5700.
+  \item \textbf{Fixing Swapped Columns:} Un-swaps corners (\texttt{HC}/\texttt{AC}) and fouls (\texttt{HF}/\texttt{AF}) across 1,140 rows covering 2023/24--2025/26 (raw indices 8841--9980).
+  \item \textbf{Standardizing Club Names \& Removing Duplicates:} Maps all club aliases to 46 canonical Premier League names, then removes 100 duplicated 2023/24 fixtures (keeping the last record).
+  \item \textbf{Physical Shot Checks \& Rescaling:} Clips $\text{HST} \le \text{HS}$ and $\text{AST} \le \text{AS}$, and rescales pre-2013/14 shots on target using strictly pre-2018 averages (2013/14--2017/18).
+  \item \textbf{COVID Closed-Doors Flag:} Marks matches between \texttt{2020-06-17} and \texttt{2021-05-23} with \texttt{is\_closed\_doors = 1}.
+\end{enumerate}
+
+After cleaning, we have \textbf{9,880} verified Premier League matches (2000/01--2025/26), with our supervised study window spanning \textbf{2012/13--2025/26 (5,320 matches)}.
+
+\subsection{The 40-Day Freeze Cutoff: Training vs.\ Predicting 30 Jan 2027}
+For any match played on date $t$, the model is only allowed to use information strictly before $c(t) = t - 40\text{ days}$. For \textbf{30 January 2027}, the freeze cutoff is \textbf{21 December 2026}.
+\begin{itemize}
+  \item \textbf{Supervised Training (Learning Model Weights):} Uses \emph{only} completed EPL matches in \texttt{epl-training.csv} up to \textbf{24 May 2026} ($N = 5,320$). \textbf{Zero} match results after \texttt{2026-05-24} are used to fit model weights.
+  \item \textbf{Inference State for 30 Jan 2027:} Computes current team form strictly before \texttt{2026-12-21} using 140 played 2026/27 EPL matches (to \texttt{2026-12-06}), 240 played 2026/27 Championship (\texttt{E1}) matches (to \texttt{2026-12-09}) for promoted clubs \textbf{Coventry}, \textbf{Hull}, and \textbf{Ipswich}, calibrated 2026/27 FPL/Opta xG (to \texttt{2026-12-06}), daily NASA weather (to \texttt{2026-12-10}), pre-season Transfermarkt valuations (to \texttt{2026-06-12}), and manager appointments strictly before \texttt{2026-12-21}.
+\end{itemize}
+
+\begin{table}[H]
+\centering
+\caption{Audit of Data Sources and Maximum Dates Relative to 24 May 2026}
+\label{tab:data_audit}
+\small
+\begin{tabular}{llcc}
+\toprule
+\textbf{Data Source} & \textbf{Role in Pipeline} & \textbf{Max Date} & \textbf{Rows $> \text{2026-05-24}$} \\
+\midrule
+\texttt{epl-training.csv} & Supervised training labels (2012/13--2025/26) & 2026-05-24 & 0 \\
+\texttt{oof\_predictions.parquet} & 8-fold walk-forward validation (2018/19--2025/26) & 2026-05-24 & 0 \\
+\texttt{attendance.csv} & Historical open-doors crowd sizes & 2026-05-24 & 0 \\
+\texttt{e0\_2627.csv} & 2026/27 EPL form state ($< \text{2026-12-21}$) & 2026-12-06 & 140 \\
+\texttt{e1\_all.csv} & Championship ledger for promoted clubs (Elo) & 2026-12-09 & 240 \\
+\texttt{xg\_matches.csv} & Understat + calibrated 2026/27 FPL/Opta xG & 2026-12-06 & 140 \\
+\texttt{stadium\_weather\_daily.csv} & NASA POWER daily stadium weather & 2026-12-10 & 10,600 \\
+\texttt{player\_valuations.csv.gz} & Pre-season Transfermarkt squad values & 2026-06-12 & 12,746 \\
+\texttt{wiki\_2627\_managers.json} & 2026/27 manager appointments ($< \text{2026-12-21}$) & 2026-12-21 & 12 dates \\
+\texttt{rest\_2627\_audit.json} & Published 2026/27 EPL fixture dates & 2027-01-30 & 66 dates \\
+\texttt{epl-test.csv} & Target fixtures to predict & 2027-01-30 & 10 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =============================================================================
+\section{What the Model Looks At (The Feature Packs)}
+% =============================================================================
+
+We organize all 60 engineered inputs into \textbf{nine feature packs}, grouped into three isolated regimes: \texttt{MAIN\_NO\_ELO} (54 features, all 8 non-Elo packs), \texttt{CLEAN\_NO\_ELO\_NO\_PR} (50 features, removing \texttt{P\_pagerank} so win/loss network rankings cannot act like Elo in disguise), and \texttt{BENCH\_ELO\_ONLY} (6 Goal-Based Elo features).
+
+\begin{table}[H]
+\centering
+\caption{Summary of All Nine Feature Packs}
+\label{tab:feature_packs}
+\small
+\begin{tabular}{lcl}
+\toprule
+\textbf{Pack} & \textbf{Features} & \textbf{Plain-English Meaning} \\
+\midrule
+\texttt{P\_xg} & 10 & Recent chance quality created and conceded (expected goals, home/away splits). \\
+\texttt{P\_pagerank} & 4 & Network strength score: beating strong teams boosts your rank more. \\
+\texttt{P\_tm} & 4 & Pre-season Transfermarkt value of each club's top 25 players (log scale). \\
+\texttt{P\_mgr} & 9 & How long each manager has been in charge, matches managed, and ``new manager'' flag. \\
+\texttt{P\_fans} & 5 & Expected crowd size, stadium fill rate, away-fan share, and COVID empty-stadium flag. \\
+\texttt{P\_weather} & 7 & Typical stadium rain/wind/frost for that week of the year + wet-pitch performance. \\
+\texttt{P\_travel} & 6 & Road driving distance/time (OSRM) for the away team + last 14 days of travel load. \\
+\texttt{P\_rest} & 9 & Days of rest since last EPL game, short-rest ($\le 3$ days) flag, and 14-day match count. \\
+\midrule
+\texttt{P\_elo} & 6 & Benchmark only: Hvattum \& Arntzen goal-based Elo ratings across E0 + E1. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Key design highlights: \texttt{P\_xg} decays past matches with $w_i = 2^{-(c(t)-t_i)/h_{\text{feat}}}$ and shrinks small samples ($m = 3$) toward the league average; \texttt{P\_pagerank} builds a 365-day directed match graph ($e^{-\text{age}/180}$ decay, damping $d = 0.85$); \texttt{P\_fans} sets continuous crowd features to $0.0$ during COVID closed-doors games to prevent linear-model blowup; and \texttt{P\_elo} uses pre-2018 tuned parameters ($k_0 = 8.0$, $\lambda = 0.5$, $\text{home\_adv} = 80.0$, summer reversion $r = 0.10$).
+
+% =============================================================================
+\section{Model Comparison, Improvements \& Statistical Significance}
+% =============================================================================
+
+We trained two contrasting model families---\textbf{L2 Multinomial Logistic Regression (\texttt{LR})} (with in-fold median imputation, standardization, and $[-4, +4]$ winsorization) and \textbf{Histogram Gradient Boosted Decision Trees (\texttt{GBDT})}---across an \textbf{8-season expanding walk-forward CV} (2018/19--2025/26, $N = 3,040$).
+
+\subsection{Full Model Comparison Across Proper Scoring Rules \& Accuracy}
+\textbf{What ``good'' looks like:} \textbf{RPS}, \textbf{Log Loss} (and its base-2 version, \textbf{Ignorance in bits}), and \textbf{Brier Score} evaluate the \emph{untouched raw probabilities} $(p_H, p_D, p_A)$---lower is always better. \textbf{Accuracy} measures how often the top-predicted class matches the real outcome---higher is better.
+
+\begin{table}[H]
+\centering
+\caption{8-Season Walk-Forward Performance Across All 8 Models (2018/19--2025/26, $N = 3,040$)}
+\label{tab:oof_results}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Model} & \textbf{Feat.} & \textbf{RPS $\downarrow$} & \textbf{Log Loss $\downarrow$} & \textbf{IGN (bits) $\downarrow$} & \textbf{Brier $\downarrow$} & \textbf{Accuracy $\uparrow$} & \textbf{ECE $\downarrow$} \\
+\midrule
+\textbf{\texttt{MAIN\_NO\_ELO\_LR} (Winner)} & 54 & \textbf{0.2008} & \textbf{0.9750} & \textbf{1.4066} & \textbf{0.5779} & \textbf{53.75\%} & 0.0273 \\
+\texttt{CLEAN\_NO\_ELO\_NO\_PR\_LR} & 50 & 0.2012 & 0.9757 & 1.4077 & 0.5784 & 53.45\% & 0.0277 \\
+\texttt{CLEAN\_NO\_ELO\_NO\_PR\_GBDT} & 50 & 0.2020 & 0.9794 & 1.4130 & 0.5799 & 53.59\% & 0.0263 \\
+\texttt{MAIN\_NO\_ELO\_GBDT} & 54 & 0.2020 & 0.9820 & 1.4168 & 0.5810 & 53.42\% & 0.0214 \\
+\texttt{BENCH\_ELO\_ONLY\_LR} & 6 & 0.2039 & 0.9816 & 1.4162 & 0.5833 & 53.03\% & \textbf{0.0152} \\
+\texttt{BENCH\_ELO\_ONLY\_GBDT} & 6 & 0.2070 & 0.9946 & 1.4349 & 0.5911 & 52.60\% & 0.0199 \\
+\midrule
+\texttt{FRQ} (Historical Class Rates) & 0 & 0.2342 & 1.0672 & 1.5397 & 0.6459 & 43.95\% & 0.0112 \\
+\texttt{UNI} (Equal 1/3 Probabilities) & 0 & 0.2394 & 1.0986 & 1.5850 & 0.6667 & 43.95\% & 0.1061 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Improvements vs.\ Baselines \& Elo + Statistical Confidence}
+\textbf{What ``good'' looks like:} Negative $\Delta\text{RPS}$, $\Delta\text{LogLoss}$, and $\Delta\text{Brier}$ mean Model A beats Model B; positive $\Delta\text{Acc}$ means higher accuracy. A 95\% \textbf{non-overlapping 28-day calendar-block bootstrap} confidence interval (built by slicing the 8-year timeline into 84 fixed 28-day blocks via \texttt{days\_since\_start // 28} and resampling 1,000 times) that stays strictly below zero---paired with a HAC Diebold--Mariano $p < 0.05$---confirms the gain is real rather than luck.
+
+\begin{table}[H]
+\centering
+\caption{Pairwise Improvements \& Statistical Significance on RPS (2018/19--2025/26, $N = 3,040$)}
+\label{tab:sig_tests}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Comparison (Model A vs.\ Model B)} & \textbf{$\Delta$RPS} & \textbf{$\Delta$LogLoss} & \textbf{$\Delta$Brier} & \textbf{$\Delta$Acc} & \textbf{DM $p$-val} & \textbf{95\% Block Boot CI (RPS)} & \textbf{Boot $p$} \\
+\midrule
+\texttt{MAIN\_NO\_ELO\_LR} vs.\ \texttt{UNI} & $-0.03861$ & $-0.1236$ & $-0.0888$ & $+9.80$pp & $<0.0001$ & --- & --- \\
+\texttt{MAIN\_NO\_ELO\_LR} vs.\ \texttt{FRQ} & $-0.03342$ & $-0.0922$ & $-0.0680$ & $+9.80$pp & $<0.0001$ & $[-0.03804, -0.02900]$ & $0.0010$ \\
+\textbf{\texttt{MAIN\_NO\_ELO\_LR} vs.\ \texttt{BENCH\_ELO\_LR}} & \textbf{$-0.00313$} & $-0.0066$ & $-0.0054$ & $+0.72$pp & \textbf{$0.0058$} & \textbf{$[-0.00536, -0.00088]$} & \textbf{$0.0070$} \\
+\texttt{CLEAN\_NO\_PR\_LR} vs.\ \texttt{BENCH\_ELO\_LR} & $-0.00274$ & $-0.0059$ & $-0.0050$ & $+0.43$pp & $0.0159$ & $[-0.00483, -0.00058]$ & $0.0160$ \\
+\texttt{MAIN\_NO\_ELO\_GBDT} vs.\ \texttt{BENCH\_ELO\_GBDT} & $-0.00499$ & $-0.0126$ & $-0.0101$ & $+0.82$pp & $<0.0001$ & $[-0.00745, -0.00248]$ & $0.0010$ \\
+\texttt{CLEAN\_NO\_PR\_GBDT} vs.\ \texttt{BENCH\_ELO\_GBDT} & $-0.00501$ & $-0.0152$ & $-0.0112$ & $+0.99$pp & $0.0001$ & $[-0.00764, -0.00243]$ & $0.0010$ \\
+\texttt{MAIN\_NO\_ELO\_LR} vs.\ \texttt{CLEAN\_NO\_PR\_LR} & $-0.00039$ & $-0.0007$ & $-0.0005$ & $+0.30$pp & $0.2058$ & $[-0.00098, +0.00021]$ & $0.2248$ \\
+\texttt{MAIN\_NO\_ELO\_LR} vs.\ \texttt{MAIN\_NO\_ELO\_GBDT} & $-0.00120$ & $-0.0070$ & $-0.0031$ & $+0.33$pp & $0.1514$ & $[-0.00281, +0.00031]$ & $0.1399$ \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../final_non_elo_study/outputs/figures/fig1_model_comparison_rps.png}
+\caption{Main model comparison: $\Delta\text{RPS}$ vs.\ same-family Goal-Based Elo (with 95\% non-overlapping 28-day calendar-block bootstrap CIs) and absolute RPS across all models.}
+\label{fig:fig1}
+\end{figure}
+
+% =============================================================================
+\section{Classification Diagnostics \& Draw Decision Rule (Option B vs.\ \texttt{argmax})}
+% =============================================================================
+
+Even though \textbf{23.03\%} of EPL matches end in a draw (700 of 3,040), naive \texttt{argmax} predicts a draw only \textbf{0.66\%} of the time (20 of 3,040). Our post-hoc \textbf{Option B} rule predicts \textbf{D} when $p_D \ge 0.225$ and $|p_H - p_A| \le 0.14$ (tuned strictly on OOF validation to maximize Macro-F1 subject to $\text{acc} \ge \text{acc}_{\text{argmax}} - 0.02$), leaving raw probabilities $(p_H, p_D, p_A)$ and RPS/Log Loss/Brier completely untouched.
+
+\subsection{Overall Classification Metrics \& Class Distribution}
+\textbf{What ``good'' looks like:} \textbf{Macro-F1} averages the F1 score equally across H, D, and A (penalizing models that ignore draws); \textbf{Weighted-F1} weights each class by how often it occurs; \textbf{Balanced Accuracy} averages the per-class recall across H, D, and A (33.3\% is random guessing; higher is better).
+
+\begin{table}[H]
+\centering
+\caption{Overall Classification Summary \& Outcome Distribution for \texttt{MAIN\_NO\_ELO\_LR} ($N = 3,040$)}
+\label{tab:class_summary}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Decision Rule} & \textbf{Accuracy} & \textbf{Balanced Acc.} & \textbf{Macro-F1} & \textbf{Weighted-F1} & \textbf{Pred H} & \textbf{Pred D} & \textbf{Pred A} \\
+\midrule
+\textit{Actual EPL Outcomes} & --- & --- & --- & --- & 1,336 (43.95\%) & 700 (23.03\%) & 1,004 (33.03\%) \\
+\midrule
+Naive \texttt{argmax} & \textbf{53.75\%} & 45.31\% & 0.3990 & 0.4657 & 2,005 (65.95\%) & 20 (0.66\%) & 1,015 (33.39\%) \\
+\textbf{Option B (\texttt{pred\_with\_draws})} & 52.11\% & \textbf{47.17\%} & \textbf{0.4711} & \textbf{0.5098} & 1,684 (55.39\%) & \textbf{617 (20.30\%)} & 739 (24.31\%) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{Per-Class Precision, Recall, and F1 Scores}
+\textbf{What ``good'' looks like:} \textbf{Precision} asks ``when the model predicts this outcome, how often is it right?''; \textbf{Recall} asks ``of all real matches with this outcome, how many did the model catch?''; \textbf{F1} is their harmonic mean.
+
+\begin{table}[H]
+\centering
+\caption{Per-Class Precision, Recall, and F1 for \texttt{MAIN\_NO\_ELO\_LR} ($N = 3,040$)}
+\label{tab:per_class}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+ & & \multicolumn{3}{c}{\textbf{Naive \texttt{argmax}}} & \multicolumn{3}{c}{\textbf{Option B (\texttt{pred\_with\_draws})}} \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+\textbf{Outcome Class} & \textbf{Actual Count} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} \\
+\midrule
+Home Win (\textbf{H}) & 1,336 & 0.5431 & 0.8151 & 0.6519 & 0.5760 & 0.7260 & 0.6424 \\
+Draw (\textbf{D}) & 700 & 0.1500 & 0.0043 & 0.0083 & \textbf{0.2901} & \textbf{0.2557} & \textbf{0.2718} \\
+Away Win (\textbf{A}) & 1,004 & 0.5340 & 0.5398 & 0.5369 & 0.5886 & 0.4333 & 0.4991 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{3$\times$3 Confusion Matrices (\texttt{argmax} vs.\ Option B)}
+\textbf{What ``good'' looks like:} Numbers on the diagonal (Actual = Predicted) are correct calls; row percentages show how each actual outcome was classified.
+
+\begin{table}[H]
+\centering
+\caption{Confusion Matrices for \texttt{MAIN\_NO\_ELO\_LR} (Counts and Row-Normalized \%, $N = 3,040$)}
+\label{tab:confusion}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccc@{\qquad}ccc}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Naive \texttt{argmax} (Predicted)}} & \multicolumn{3}{c}{\textbf{Option B \texttt{pred\_with\_draws} (Predicted)}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+\textbf{Actual Outcome} & \textbf{Pred H} & \textbf{Pred D} & \textbf{Pred A} & \textbf{Pred H} & \textbf{Pred D} & \textbf{Pred A} \\
+\midrule
+\textbf{Actual H} (1,336) & \textbf{1,089 (81.5\%)} & 10 (0.7\%) & 237 (17.7\%) & \textbf{970 (72.6\%)} & 220 (16.5\%) & 146 (10.9\%) \\
+\textbf{Actual D} (700) & 461 (65.9\%) & \textbf{3 (0.4\%)} & 236 (33.7\%) & 363 (51.9\%) & \textbf{179 (25.6\%)} & 158 (22.6\%) \\
+\textbf{Actual A} (1,004) & 455 (45.3\%) & 7 (0.7\%) & \textbf{542 (54.0\%)} & 351 (35.0\%) & 218 (21.7\%) & \textbf{435 (43.3\%)} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+% =============================================================================
+\section{Season-by-Season Stability, Calibration, Importance \& Ablations}
+% =============================================================================
+
+\subsection{Season-by-Season Performance \& COVID Robustness}
+\textbf{What ``good'' looks like:} Consistent negative $\Delta\text{RPS}$ across individual seasons proves the model's advantage is not driven by one lucky year. \texttt{MAIN\_NO\_ELO\_LR} beats \texttt{BENCH\_ELO\_ONLY\_LR} in \textbf{all 8 out of 8 seasons}, both including and excluding the empty-stadium COVID season (2020/21).
+
+\begin{table}[H]
+\centering
+\caption{Season-by-Season Performance of \texttt{MAIN\_NO\_ELO\_LR} vs.\ Goal-Based Elo (380 Matches/Season)}
+\label{tab:seasons}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Season} & \textbf{Non-Elo RPS} & \textbf{Elo RPS} & \textbf{$\Delta$RPS} & \textbf{Acc (\texttt{argmax})} & \textbf{Acc (Opt B)} & \textbf{Draw-F1 (\texttt{argmax})} & \textbf{Draw-F1 (Opt B)} \\
+\midrule
+2018/19 & 0.1855 & 0.1886 & $-0.0031$ & 58.95\% & 57.37\% & 0.0253 & 0.2721 \\
+2019/20 & 0.2008 & 0.2016 & $-0.0008$ & 53.16\% & 51.58\% & 0.0213 & 0.2390 \\
+2020/21 (COVID) & 0.2218 & 0.2240 & $-0.0022$ & 48.68\% & 49.21\% & 0.0000 & 0.2821 \\
+2021/22 & 0.1959 & 0.1965 & $-0.0006$ & 54.47\% & 51.05\% & 0.0000 & 0.2842 \\
+2022/23 & 0.2029 & 0.2056 & $-0.0027$ & 52.63\% & 51.84\% & 0.0227 & 0.2857 \\
+2023/24 & 0.1891 & 0.1922 & $-0.0031$ & 57.89\% & 59.21\% & 0.0000 & 0.2748 \\
+2024/25 & 0.1998 & 0.2082 & $-0.0084$ & 55.00\% & 49.47\% & 0.0000 & 0.2156 \\
+2025/26 & 0.2104 & 0.2146 & $-0.0042$ & 49.21\% & 47.11\% & 0.0000 & 0.3116 \\
+\midrule
+\textbf{All 8 Seasons ($N=3,040$)} & \textbf{0.2008} & \textbf{0.2039} & \textbf{$-0.0031$} & \textbf{53.75\%} & \textbf{52.11\%} & \textbf{0.0083} & \textbf{0.2718} \\
+\textbf{Ex-2020/21 ($N=2,660$)} & \textbf{0.1978} & \textbf{0.2010} & \textbf{$-0.0033$} & \textbf{54.47\%} & \textbf{52.52\%} & \textbf{0.0094} & \textbf{0.2705} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../final_non_elo_study/outputs/figures/fig5_season_stability.png}
+\caption{Season-by-season RPS stability across 2018/19--2025/26 and horizon degradation diagnostic.}
+\label{fig:fig5}
+\end{figure}
+
+\subsection{Probability Calibration (ECE)}
+\textbf{What ``good'' looks like:} \textbf{Expected Calibration Error (ECE)} measures the average gap between predicted probabilities and actual win frequencies (e.g., when the model says 60\%, do teams actually win 60\% of the time?). Lower is better (0.00 is perfect). For \texttt{MAIN\_NO\_ELO\_LR}, overall top-label ECE is \textbf{0.0273} and class-wise ECE is \textbf{0.0278}, with per-class ECEs of \textbf{0.0338 (Home)}, \textbf{0.0210 (Draw)}, and \textbf{0.0286 (Away)}. This means probabilities are well-calibrated within $\sim$2--3 percentage points, though slightly less tightly calibrated than the 6-feature \texttt{BENCH\_ELO\_ONLY\_LR} (top-label ECE \textbf{0.0152}) due to higher feature dimensionality.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../final_non_elo_study/outputs/figures/fig4_calibration_curves.png}
+\caption{Reliability (calibration) curves with 95\% Wilson confidence intervals across Home, Draw, and Away outcomes.}
+\label{fig:fig4}
+\end{figure}
+
+\subsection{Feature Importance (Linear SHAP \& OOF Permutation)}
+\textbf{What ``good'' looks like:} \textbf{Mean $|\text{SHAP}|$} measures how strongly a feature shifts the model's log-odds on average, while \textbf{Permutation $\Delta\text{RPS}$} measures how much worse RPS gets when that single feature is randomly shuffled (positive = genuinely useful). Squad valuation (\texttt{tm\_log\_away}, \texttt{tm\_log\_diff}), venue-specific expected goal difference (\texttt{venue\_xgd\_diff}), home attacking xG (\texttt{xgf\_ewm\_home}), and PageRank (\texttt{pr\_diff}) dominate real predictive skill.
+
+\begin{table}[H]
+\centering
+\caption{Top 10 Features in \texttt{MAIN\_NO\_ELO\_LR} Ranked by Exact Linear Mean $|\text{SHAP}|$}
+\label{tab:feat_imp}
+\resizebox{\textwidth}{!}{
+\begin{tabular}{cllccc}
+\toprule
+\textbf{Rank} & \textbf{Feature} & \textbf{Pack} & \textbf{Mean $|\text{SHAP}|$} & \textbf{Perm.\ $\Delta$RPS} & \textbf{Plain-English Effect} \\
+\midrule
+1 & \texttt{tm\_log\_away} & \texttt{P\_tm} & 0.0568 & $+0.00070$ & Higher away squad value boosts Away win odds. \\
+2 & \texttt{venue\_xgd\_diff} & \texttt{P\_xg} & 0.0550 & $+0.00215$ & Strongest home-vs-away chance quality gap. \\
+3 & \texttt{tm\_log\_diff} & \texttt{P\_tm} & 0.0515 & $+0.00153$ & Bigger squad-value gap favors the richer club. \\
+4 & \texttt{pr\_diff} & \texttt{P\_pagerank} & 0.0397 & $+0.00123$ & Higher network strength favors Home. \\
+5 & \texttt{clim\_heavy\_pitch\_prob} & \texttt{P\_weather} & 0.0388 & $+0.00001$ & High linear weight, near-zero OOF permutation gain. \\
+6 & \texttt{xgd\_ewm\_abs\_diff} & \texttt{P\_xg} & 0.0388 & $+0.00033$ & Mismatched teams lower Draw probability. \\
+7 & \texttt{pr\_home} & \texttt{P\_pagerank} & 0.0369 & $+0.00112$ & Stronger home network rank boosts Home. \\
+8 & \texttt{pr\_away} & \texttt{P\_pagerank} & 0.0321 & $+0.00022$ & Stronger away network rank hurts Home. \\
+9 & \texttt{xgf\_ewm\_home} & \texttt{P\_xg} & 0.0320 & $+0.00222$ & Highest single-feature permutation gain. \\
+10 & \texttt{tm\_abs\_log\_diff} & \texttt{P\_tm} & 0.0315 & $+0.00016$ & Large budget gap lowers Draw probability. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../final_non_elo_study/outputs/figures/fig3_shap_importance.png}
+\caption{Top-15 feature importances for \texttt{MAIN\_NO\_ELO\_LR} (exact linear mean $|\text{SHAP}|$ and OOF permutation $\Delta\text{RPS}$).}
+\label{fig:fig3}
+\end{figure}
+
+\subsection{Leave-One-Group-Out (LOGO) Ablation Results}
+\textbf{What ``good'' looks like:} We drop one entire feature pack at a time and re-run 8-fold CV. Positive $\Delta\text{RPS}$ means RPS got \emph{worse} without that pack (so the pack is helpful); negative $\Delta\text{RPS}$ means dropping the pack \emph{improved} RPS (so the pack added noise). Expected goals (\texttt{P\_xg}) is by far the most essential pack ($+0.00337$ RPS loss when dropped, $p = 0.0002$). Conversely, dropping \texttt{P\_weather} \emph{improves} RPS significantly in both \texttt{MAIN\_NO\_ELO\_LR} ($-0.00062$, $p = 0.0213$) and \texttt{CLEAN\_NO\_ELO\_NO\_PR\_LR} ($-0.00068$, $p = 0.0139$).
+
+\begin{table}[H]
+\centering
+\caption{Leave-One-Group-Out (LOGO) Ablation for \texttt{MAIN\_NO\_ELO\_LR} (Full RPS = 0.20079)}
+\label{tab:logo}
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Removed Pack} & \textbf{Feat.\ Dropped} & \textbf{Ablated RPS} & \textbf{$\Delta$RPS} & \textbf{DM $p$-val} & \textbf{95\% Block Boot CI} \\
+\midrule
+\textbf{\texttt{P\_xg}} & 10 & 0.20416 & \textbf{$+0.00337$} & \textbf{$0.0002$} & $[+0.00166, +0.00493]$ \\
+\texttt{P\_pagerank} (\texttt{CLEAN} check) & 4 & 0.20117 & $+0.00039$ & $0.2058$ & $[-0.00021, +0.00098]$ \\
+\texttt{P\_tm} & 4 & 0.20103 & $+0.00025$ & $0.5036$ & $[-0.00046, +0.00093]$ \\
+\texttt{P\_rest} & 9 & 0.20078 & $-0.00001$ & $0.9779$ & $[-0.00081, +0.00075]$ \\
+\texttt{P\_travel} & 6 & 0.20068 & $-0.00011$ & $0.3419$ & $[-0.00031, +0.00008]$ \\
+\texttt{P\_mgr} & 9 & 0.20052 & $-0.00027$ & $0.3839$ & $[-0.00079, +0.00024]$ \\
+\texttt{P\_fans} & 5 & 0.20048 & $-0.00031$ & $0.3042$ & $[-0.00089, +0.00029]$ \\
+\textbf{\texttt{P\_weather}} & 7 & 0.20016 & \textbf{$-0.00062$} & \textbf{$0.0213$} & $[-0.00119, -0.00013]$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../final_non_elo_study/outputs/figures/fig2_logo_ablation.png}
+\caption{Leave-One-Group-Out (LOGO) ablation impact ($\Delta\text{RPS}$) across feature packs and model families.}
+\label{fig:fig2}
+\end{figure}
+
+% =============================================================================
+\section{30 January 2027 Predictions \& Venue-Flip Sensitivity}
+% =============================================================================
+
+\subsection{Official 30 January 2027 Test Slate}
+Table~\ref{tab:test_preds} presents our refitted \texttt{MAIN\_NO\_ELO\_LR} probabilities (frozen at \texttt{2026-12-21}) alongside both \texttt{pred\_argmax} and Option B (\texttt{pred\_with\_draws}).
+
+\begin{table}[H]
+\centering
+\caption{Official 30 January 2027 Predictions (\texttt{MAIN\_NO\_ELO\_LR}, Freeze Cutoff: 21 Dec 2026)}
+\label{tab:test_preds}
+\small
+\begin{tabular}{cllccccc}
+\toprule
+\textbf{\#} & \textbf{Home Team} & \textbf{Away Team} & \textbf{$p_H$} & \textbf{$p_D$} & \textbf{$p_A$} & \textbf{\texttt{pred\_argmax}} & \textbf{\texttt{pred\_with\_draws}} \\
+\midrule
+1 & Bournemouth & Fulham & 51.6\% & 33.0\% & 15.4\% & H & H \\
+2 & Aston Villa & Ipswich Town & 74.1\% & 14.6\% & 11.3\% & H & H \\
+3 & Brentford & Man United & 47.2\% & 25.3\% & 27.5\% & H & H \\
+4 & Chelsea & Nottingham Forest & 46.1\% & 25.2\% & 28.7\% & H & H \\
+5 & Coventry & Leeds & 21.2\% & 18.7\% & 60.1\% & A & A \\
+6 & Hull & Crystal Palace & 37.1\% & 18.8\% & 44.2\% & A & A \\
+7 & Liverpool & Everton & 59.2\% & 25.2\% & 15.6\% & H & H \\
+8 & Man City & Arsenal & 40.5\% & 26.9\% & 32.7\% & H & \textbf{D} \\
+9 & Newcastle & Brighton & 36.0\% & 25.9\% & 38.1\% & A & \textbf{D} \\
+10 & Tottenham & Sunderland & 59.0\% & 18.8\% & 22.2\% & H & H \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Venue-Flip Sensitivity (Sanity Check on Home Advantage)}
+\textbf{What ``good'' looks like:} If we swap Home and Away venues on the 30 Jan 2027 fixtures and recompute every venue-dependent feature (crowd, travel, stadium weather, home/away xG), the original Home team's win probability should drop realistically. Table~\ref{tab:venue_flip} confirms sensible home-advantage shifts of $-12.6$ to $-17.0$ percentage points across our 4 highlighted fixtures.
+
+\begin{table}[H]
+\centering
+\caption{Venue-Flip Sensitivity on the 4 Highlighted Fixtures (Team A Win Probability: Home $\to$ Away)}
+\label{tab:venue_flip}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Fixture (Team A vs.\ Team B)} & \textbf{Non-Elo (Home)} & \textbf{Non-Elo (Flipped)} & \textbf{Non-Elo $\Delta$} & \textbf{Elo (Home)} & \textbf{Elo (Flipped)} & \textbf{Elo $\Delta$} \\
+\midrule
+Aston Villa vs.\ Ipswich & 74.1\% & 58.2\% & $-15.9$pp & 67.5\% & 54.0\% & $-13.5$pp \\
+Chelsea vs.\ Nott'm Forest & 46.1\% & 33.5\% & $-12.6$pp & 52.0\% & 36.3\% & $-15.7$pp \\
+Liverpool vs.\ Everton & 59.2\% & 45.7\% & $-13.5$pp & 65.7\% & 48.8\% & $-16.9$pp \\
+Newcastle vs.\ Brighton & 36.0\% & 19.0\% & $-17.0$pp & 38.7\% & 23.8\% & $-14.9$pp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../final_non_elo_study/outputs/figures/fig6_elo_tuning_and_venue_flip.png}
+\caption{Pre-2018 Elo hyperparameter tuning surface and dual-scenario Venue-Flip sensitivity.}
+\label{fig:fig6}
+\end{figure}
+
+% =============================================================================
+\section{Limitations \& What Requires Human Judgment}
+% =============================================================================
+
+\begin{enumerate}
+  \item \textbf{Weather Climatology Adds Noise at 40 Days Out:} Dropping \texttt{P\_weather} improves OOF RPS significantly in both \texttt{MAIN\_NO\_ELO\_LR} ($-0.00062$, $p = 0.0213$) and \texttt{CLEAN\_NO\_ELO\_NO\_PR\_LR} ($-0.00068$, $p = 0.0139$). Historical seasonal averages cannot predict matchday weather 40 days in advance.
+  \item \textbf{PageRank Overlap with Elo:} \texttt{MAIN\_NO\_ELO\_LR} beats \texttt{CLEAN\_NO\_ELO\_NO\_PR\_LR} by only $-0.00039$ RPS ($p = 0.2058$), and on \textbf{Newcastle vs.\ Brighton} PageRank is the sole reason the model leans Away (38.1\% vs.\ 36.0\%) while \texttt{CLEAN} and Elo lean Home. Option B flags it as a Draw, and human analysts should treat it as a coin flip.
+  \item \textbf{Real-World Shocks Invisible After 21 December 2026:} The 40-day freeze means the model cannot see post-Dec 21 injuries/suspensions, \textbf{January 2027 transfer window signings} (Transfermarkt snapshot ends \texttt{2026-06-12}), mid-season sackings after Dec 21, FA Cup/European fixture congestion, or referee appointments.
+\end{enumerate}
+
+\end{document}

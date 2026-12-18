@@ -47,7 +47,12 @@ from src.config import (
     assert_no_odds_columns,
     ensure_dirs,
 )
-from src.eval import encode_outcomes, validate_probs
+from src.eval import (
+    encode_outcomes,
+    predict_with_draw_rule,
+    tune_draw_decision_rule,
+    validate_probs,
+)
 from src.features import (
     DEFAULT_HALF_LIVES,
     REGIME_FEATURES,
@@ -213,6 +218,25 @@ def run_prediction_pipeline() -> dict[str, Any]:
     sub_df.to_csv(OUTPUT_DIR / "predictions.csv", index=False)
 
     # 2. outputs/predictions_with_probabilities.csv
+    # Tune post-processing draw rule strictly on OOF validation predictions (no probability changes)
+    oof_path = OUTPUT_DIR / "oof_predictions.parquet"
+    if oof_path.exists():
+        oof_df = pd.read_parquet(oof_path)
+        oof_win = oof_df[oof_df["model_key"] == win_non_elo]
+        draw_rule_fit = tune_draw_decision_rule(
+            oof_win["y_true"].to_numpy(),
+            oof_win[["p_H", "p_D", "p_A"]].to_numpy(dtype=np.float64),
+            max_acc_drop=0.02,
+        )
+        draw_thresh = draw_rule_fit["draw_thresh"]
+        margin_thresh = draw_rule_fit["margin_thresh"]
+    else:
+        draw_thresh, margin_thresh = 0.225, 0.14
+
+    win_picks_with_draws = predict_with_draw_rule(
+        p_win, draw_thresh=draw_thresh, margin_thresh=margin_thresh, as_labels=True
+    ).tolist()
+
     prob_df = pd.DataFrame(
         {
             "fixture_id": np.arange(1, 11, dtype=np.int64),
@@ -224,9 +248,14 @@ def run_prediction_pipeline() -> dict[str, Any]:
             "canonical_AwayTeam": ref_test["AwayTeam"].astype(str),
             "winning_model": win_non_elo,
             "FTR": win_picks,
+            "pred_argmax": win_picks,
+            "pred_with_draws": win_picks_with_draws,
             "p_H": p_win[:, 0],
             "p_D": p_win[:, 1],
             "p_A": p_win[:, 2],
+            "p_H_pct": [f"{v * 100.0:.1f}%" for v in p_win[:, 0]],
+            "p_D_pct": [f"{v * 100.0:.1f}%" for v in p_win[:, 1]],
+            "p_A_pct": [f"{v * 100.0:.1f}%" for v in p_win[:, 2]],
         }
     )
 
