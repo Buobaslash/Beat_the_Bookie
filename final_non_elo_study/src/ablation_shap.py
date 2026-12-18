@@ -441,22 +441,31 @@ def compute_feature_importance_table(
     return imp_df
 
 
-def run_ablation_and_shap_pipeline() -> dict[str, pd.DataFrame]:
+def run_ablation_and_shap_pipeline(
+    raw_inputs: dict[str, Any] | None = None,
+    ds_map: dict[float, dict[str, pd.DataFrame]] | None = None,
+    oof_df: pd.DataFrame | None = None,
+    selected_hp: dict[str, Any] | None = None,
+) -> dict[str, pd.DataFrame]:
     """Run LOGO ablation, single-group standalone benchmarks, and feature importance end-to-end."""
     ensure_dirs()
     assert_regime_isolation()
     t0 = time.perf_counter()
 
-    selected_hp = _load_selected_hyperparams()
-    oof_df = pd.read_parquet(OUTPUT_DIR / "oof_predictions.parquet")
+    if selected_hp is None:
+        selected_hp = _load_selected_hyperparams()
+    if oof_df is None:
+        oof_df = pd.read_parquet(OUTPUT_DIR / "oof_predictions.parquet")
     assert_no_odds_columns(oof_df, context="ablation:oof_predictions")
 
-    raw_inputs = load_all_raw_inputs()
-    ds_map = precompute_halflife_datasets(
-        half_lives=DEFAULT_HALF_LIVES,
-        lead_days=LEAD_DAYS,
-        raw_inputs=raw_inputs,
-    )
+    if ds_map is None:
+        if raw_inputs is None:
+            raw_inputs = load_all_raw_inputs()
+        ds_map = precompute_halflife_datasets(
+            half_lives=DEFAULT_HALF_LIVES,
+            lead_days=LEAD_DAYS,
+            raw_inputs=raw_inputs,
+        )
     ref_study = ds_map[180.0]["study_df"].reset_index(drop=True)
     y_all = encode_outcomes(ref_study["FTR"].to_numpy())
     dates_all = pd.to_datetime(ref_study["match_date"])

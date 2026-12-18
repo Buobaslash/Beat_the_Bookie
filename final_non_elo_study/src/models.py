@@ -870,21 +870,26 @@ def build_horizon_diagnostic_table(
     return diag
 
 
-def run_all_models_pipeline() -> dict[str, Any]:
+def run_all_models_pipeline(
+    raw_inputs: dict[str, Any] | None = None,
+    ds_map_40d: dict[float, dict[str, pd.DataFrame]] | None = None,
+) -> dict[str, Any]:
     """End-to-end execution: build datasets, run 40d tuned CV, 0d horizon diagnostic, save outputs."""
     ensure_dirs()
     assert_regime_isolation()
     t_start = time.perf_counter()
 
-    print("Loading raw cached inputs...")
-    raw_inputs = load_all_raw_inputs()
+    if raw_inputs is None:
+        print("Loading raw cached inputs...")
+        raw_inputs = load_all_raw_inputs()
 
-    print(f"Precomputing 40-day half-life datasets {DEFAULT_HALF_LIVES}...")
-    ds_map_40d = precompute_halflife_datasets(
-        half_lives=DEFAULT_HALF_LIVES,
-        lead_days=LEAD_DAYS,
-        raw_inputs=raw_inputs,
-    )
+    if ds_map_40d is None:
+        print(f"Precomputing 40-day half-life datasets {DEFAULT_HALF_LIVES}...")
+        ds_map_40d = precompute_halflife_datasets(
+            half_lives=DEFAULT_HALF_LIVES,
+            lead_days=LEAD_DAYS,
+            raw_inputs=raw_inputs,
+        )
 
     print(f"Running 8-fold walk-forward evaluation at lead_days={LEAD_DAYS} (n_jobs={N_JOBS})...")
     oof_40d, selected_hp = run_walk_forward_models(
@@ -976,6 +981,7 @@ def run_all_models_pipeline() -> dict[str, Any]:
     )
 
     return {
+        "oof_df": oof_40d,
         "comp_df": comp_df,
         "season_df": season_df,
         "sig_df": sig_df,

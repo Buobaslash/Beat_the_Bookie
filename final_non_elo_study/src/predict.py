@@ -117,24 +117,34 @@ def _select_winning_models(comp_df: pd.DataFrame) -> tuple[str, str, dict[str, A
     return win_non_elo, win_elo, selection_info
 
 
-def run_prediction_pipeline() -> dict[str, Any]:
+def run_prediction_pipeline(
+    raw_inputs: dict[str, Any] | None = None,
+    ds_map: dict[float, dict[str, pd.DataFrame]] | None = None,
+    comp_df: pd.DataFrame | None = None,
+    selected_hp: dict[str, Any] | None = None,
+    oof_df: pd.DataFrame | None = None,
+) -> dict[str, Any]:
     """Refit all 6 tuned models on 2012/13-2025/26 and generate official + venue-flip forecasts."""
     ensure_dirs()
     assert_regime_isolation()
     t0 = time.perf_counter()
 
-    comp_df = pd.read_csv(OUTPUT_DIR / "model_comparison.csv")
-    with open(OUTPUT_DIR / "selected_hyperparams.json", "r", encoding="utf-8") as fh:
-        selected_hp = json.load(fh)
+    if comp_df is None:
+        comp_df = pd.read_csv(OUTPUT_DIR / "model_comparison.csv")
+    if selected_hp is None:
+        with open(OUTPUT_DIR / "selected_hyperparams.json", "r", encoding="utf-8") as fh:
+            selected_hp = json.load(fh)
 
     win_non_elo, win_elo, selection_info = _select_winning_models(comp_df)
 
-    raw_inputs = load_all_raw_inputs(cutoff_date=CUTOFF_TEST_DATE)
-    ds_map = precompute_halflife_datasets(
-        half_lives=DEFAULT_HALF_LIVES,
-        lead_days=LEAD_DAYS,
-        raw_inputs=raw_inputs,
-    )
+    if raw_inputs is None:
+        raw_inputs = load_all_raw_inputs(cutoff_date=CUTOFF_TEST_DATE)
+    if ds_map is None:
+        ds_map = precompute_halflife_datasets(
+            half_lives=DEFAULT_HALF_LIVES,
+            lead_days=LEAD_DAYS,
+            raw_inputs=raw_inputs,
+        )
 
     default_hl = 180.0
     ref_study = ds_map[default_hl]["study_df"].reset_index(drop=True)
@@ -220,7 +230,16 @@ def run_prediction_pipeline() -> dict[str, Any]:
     # 2. outputs/predictions_with_probabilities.csv
     # Tune post-processing draw rule strictly on OOF validation predictions (no probability changes)
     oof_path = OUTPUT_DIR / "oof_predictions.parquet"
-    if oof_path.exists():
+    if oof_df is not None:
+        oof_win = oof_df[oof_df["model_key"] == win_non_elo]
+        draw_rule_fit = tune_draw_decision_rule(
+            oof_win["y_true"].to_numpy(),
+            oof_win[["p_H", "p_D", "p_A"]].to_numpy(dtype=np.float64),
+            max_acc_drop=0.02,
+        )
+        draw_thresh = draw_rule_fit["draw_thresh"]
+        margin_thresh = draw_rule_fit["margin_thresh"]
+    elif oof_path.exists():
         oof_df = pd.read_parquet(oof_path)
         oof_win = oof_df[oof_df["model_key"] == win_non_elo]
         draw_rule_fit = tune_draw_decision_rule(

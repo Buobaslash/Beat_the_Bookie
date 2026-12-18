@@ -15,18 +15,18 @@
   "model_selection": {
     "selection_rule": "Minimum 8-fold walk-forward OOF RPS (2018/19-2025/26, N=3,040, 40-day cutoff) among Non-Elo regimes (MAIN_NO_ELO, CLEAN_NO_ELO_NO_PR) across LR and GBDT, tie-broken by OOF log_loss.",
     "winning_non_elo_model": "MAIN_NO_ELO_LR",
-    "winning_non_elo_oof_rps": 0.2007861345350761,
-    "winning_non_elo_oof_log_loss": 0.9750056243721864,
+    "winning_non_elo_oof_rps": 0.20079145403313803,
+    "winning_non_elo_oof_log_loss": 0.9750281826211223,
     "winning_elo_model": "BENCH_ELO_ONLY_LR",
-    "winning_elo_oof_rps": 0.2039164952793582,
-    "winning_elo_oof_log_loss": 0.9816251277174064,
+    "winning_elo_oof_rps": 0.20391408369489317,
+    "winning_elo_oof_log_loss": 0.9816150688014154,
     "all_model_oof_rps": {
-      "MAIN_NO_ELO_LR": 0.200786,
-      "CLEAN_NO_ELO_NO_PR_LR": 0.201173,
-      "BENCH_ELO_ONLY_LR": 0.203916,
-      "MAIN_NO_ELO_GBDT": 0.201985,
-      "CLEAN_NO_ELO_NO_PR_GBDT": 0.20196,
-      "BENCH_ELO_ONLY_GBDT": 0.206972,
+      "MAIN_NO_ELO_LR": 0.200791,
+      "CLEAN_NO_ELO_NO_PR_LR": 0.20145,
+      "BENCH_ELO_ONLY_LR": 0.203914,
+      "MAIN_NO_ELO_GBDT": 0.202287,
+      "CLEAN_NO_ELO_NO_PR_GBDT": 0.201971,
+      "BENCH_ELO_ONLY_GBDT": 0.206677,
       "FRQ": 0.234209,
       "UNI": 0.239401
     }
@@ -62,13 +62,13 @@
       "n_features": 54,
       "n_train_supervised": 5320,
       "h_feat_used": 120.0,
-      "H_sample_used": "inf",
+      "H_sample_used": 4.0,
       "hyperparams_used": {
         "max_depth": 2,
         "min_samples_leaf": 40,
         "l2_regularization": 30.0
       },
-      "effective_sample_weight_sum": 5320.0,
+      "effective_sample_weight_sum": 1847.75,
       "official_picks": [
         "H",
         "H",
@@ -87,7 +87,7 @@
       "model_family": "LR",
       "n_features": 50,
       "n_train_supervised": 5320,
-      "h_feat_used": 60.0,
+      "h_feat_used": 180.0,
       "H_sample_used": "inf",
       "hyperparams_used": {
         "C": 0.01
@@ -111,12 +111,12 @@
       "model_family": "GBDT",
       "n_features": 50,
       "n_train_supervised": 5320,
-      "h_feat_used": 120.0,
+      "h_feat_used": 180.0,
       "H_sample_used": "inf",
       "hyperparams_used": {
         "max_depth": 2,
-        "min_samples_leaf": 20,
-        "l2_regularization": 10.0
+        "min_samples_leaf": 40,
+        "l2_regularization": 30.0
       },
       "effective_sample_weight_sum": 5320.0,
       "official_picks": [
@@ -140,7 +140,7 @@
       "h_feat_used": null,
       "H_sample_used": "inf",
       "hyperparams_used": {
-        "C": 0.01
+        "C": 1.0
       },
       "effective_sample_weight_sum": 5320.0,
       "official_picks": [

@@ -413,7 +413,10 @@ def assemble_features_from_inputs(
     return full
 
 
-def load_all_raw_inputs(cutoff_date: str = CUTOFF_TEST_DATE) -> dict[str, Any]:
+def load_all_raw_inputs(
+    cutoff_date: str = CUTOFF_TEST_DATE,
+    elo_params: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     """Load all cached Wave 1 raw inputs once into memory (zero odds columns)."""
     clean_epl = load_clean_data()
     test_df = load_test_data()
@@ -446,7 +449,17 @@ def load_all_raw_inputs(cutoff_date: str = CUTOFF_TEST_DATE) -> dict[str, Any]:
         clean_epl_df=clean_epl,
         cutoff_date=cutoff_date,
     )
-    elo_params = load_elo_best_params()
+    if elo_params is not None:
+        elo_params_resolved = _extract_elo_kwargs(elo_params)
+    else:
+        elo_params_path = OUTPUT_DIR / "elo_best_params.json"
+        if not elo_params_path.exists():
+            from src.elo import tune_elo_pre2018
+
+            _, best_payload = tune_elo_pre2018(ledger_df, clean_epl)
+            elo_params_resolved = _extract_elo_kwargs(best_payload)
+        else:
+            elo_params_resolved = load_elo_best_params(elo_params_path)
 
     return {
         "clean_epl_df": clean_epl,
@@ -465,7 +478,7 @@ def load_all_raw_inputs(cutoff_date: str = CUTOFF_TEST_DATE) -> dict[str, Any]:
         "manager_meta": manager_meta,
         "xg_df": xg_df,
         "xg_meta": xg_meta,
-        "elo_params": elo_params,
+        "elo_params": elo_params_resolved,
     }
 
 
