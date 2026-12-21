@@ -335,5 +335,5 @@ Reversing home and away assignments across all 10 fixtures quantifies how struct
 ### Reproducibility Checklist
 - **Immutable Raw Data:** `Data_Files/epl-training.csv`, `epl-test.csv`, and `sample-submission.csv` verified untouched via SHA-256 against `Data_Files.zip`.
 - **Modular Pipeline:** `src/clean.py` → `src/data_*.py` → `src/elo.py` → `src/features.py` → `src/models.py` → `src/ablation_shap.py` → `src/predict.py` → `src/plots.py`.
-- **Executed Notebook:** `final_non_elo_study/notebooks/COMP0036_NonElo_vs_Elo_Final.ipynb` (executed top-to-bottom via `nbconvert` with zero errors).
+- **Executed Notebook:** `COMP0036_NonElo_vs_Elo_Final.ipynb` (in repository root; executed top-to-bottom via `nbconvert` with zero errors).
 - **Automated Leakage & Contract Verification:** 8-suite `pytest` harness in `final_non_elo_study/tests/test_pipeline.py` (including bit-for-bit 40-day temporal-leakage mutation testing and COVID-decoupling z-score bounds).

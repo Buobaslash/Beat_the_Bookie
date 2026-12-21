@@ -46,7 +46,7 @@ An end-to-end, leakage-free machine learning pipeline that forecasts English Pre
    ```
 3. **Execute the master notebook end-to-end** (or re-run the full modeling & prediction pipeline via `python -m src.models`, `python -m src.ablation_shap`, `python -m src.predict`, `python -m src.plots` from `final_non_elo_study/`):
    ```bash
-   jupyter nbconvert --to notebook --execute --inplace final_non_elo_study/notebooks/COMP0036_NonElo_vs_Elo_Final.ipynb
+   jupyter nbconvert --to notebook --execute --inplace COMP0036_NonElo_vs_Elo_Final.ipynb
    ```
 
 ---
@@ -54,13 +54,13 @@ An end-to-end, leakage-free machine learning pipeline that forecasts English Pre
 ## Repository Structure
 
 ```text
+├── COMP0036_NonElo_vs_Elo_Final.ipynb   # Master end-to-end executed coursework notebook
 ├── Data_Files/                          # Original read-only COMP0036 CSVs (epl-training.csv, epl-test.csv, sample-submission.csv)
 ├── final_non_elo_study/
 │   ├── src/                             # Modular zero-odds pipeline (clean, eval, elo, data_*, features, models, ablation_shap, predict, plots)
 │   ├── data_cache/                      # Frozen December 2026 external snapshots (NASA POWER .csv.gz, OSRM, Transfermarkt, Understat/FPL xG, E0/E1)
 │   ├── tests/test_pipeline.py           # 8 acceptance suites (read-only SHA-256, zero-odds, regime isolation, 40d mutation leakage, COVID check, simplex, contract)
 │   ├── outputs/                         # Walk-forward metrics, significance tests, ablations, SHAP/perm importances, 30 Jan 2027 predictions, & 6 PNG figures
-│   ├── notebooks/COMP0036_NonElo_vs_Elo_Final.ipynb
 │   └── docs/FINAL_STUDY_REPORT.md
 ├── requirements.txt
 ├── .gitignore

@@ -670,7 +670,7 @@ def test_notebook_and_figures() -> None:
         header = fig_path.read_bytes()[:8]
         assert header == PNG_MAGIC, f"Figure {fig_name} does not have valid PNG header: {header!r}"
 
-    nb_path = PROJECT_DIR / "notebooks" / "COMP0036_NonElo_vs_Elo_Final.ipynb"
+    nb_path = REPO_ROOT / "COMP0036_NonElo_vs_Elo_Final.ipynb"
     assert nb_path.exists(), f"Missing executed notebook: {nb_path}"
     nb = json.loads(nb_path.read_text(encoding="utf-8"))
     cells = nb.get("cells", [])
