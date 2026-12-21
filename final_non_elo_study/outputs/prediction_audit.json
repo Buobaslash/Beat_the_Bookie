@@ -15,8 +15,8 @@
   "model_selection": {
     "selection_rule": "Minimum 8-fold walk-forward OOF RPS (2018/19-2025/26, N=3,040, 40-day cutoff) among Non-Elo regimes (MAIN_NO_ELO, CLEAN_NO_ELO_NO_PR) across LR and GBDT, tie-broken by OOF log_loss.",
     "winning_non_elo_model": "MAIN_NO_ELO_LR",
-    "winning_non_elo_oof_rps": 0.20079145403312662,
-    "winning_non_elo_oof_log_loss": 0.9750281826210756,
+    "winning_non_elo_oof_rps": 0.20079145403313803,
+    "winning_non_elo_oof_log_loss": 0.9750281826211223,
     "winning_elo_model": "BENCH_ELO_ONLY_LR",
     "winning_elo_oof_rps": 0.20391408369489317,
     "winning_elo_oof_log_loss": 0.9816150688014154,
